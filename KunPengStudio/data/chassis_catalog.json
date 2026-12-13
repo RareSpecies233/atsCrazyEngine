@@ -1,0 +1,489 @@
+{
+ "schema": 1,
+ "trucks": {
+  "freightliner.cascadia2019": {
+   "6x4": {
+    "file": "6x4_mid_200.sii",
+    "unit": "6x4m_200.freightliner.cascadia2019.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 6x4m_200.freightliner.cascadia2019.chassis\n{\n\tname: \"@@chassis_medium_6x4_200gal@@\"\n\tprice: 26200\n\tunlock: 13\n\tinfo[]: \"6x4\"\n\tinfo[]: \"100/100 @@gal@@\"\n\ticon: \"truck/freightliner_cascadia2019/chassis/sl48_6x4\"\n\tpart_type: factory\n\n\tmodel: \"/vehicle/truck/freightliner_cascadia2019/chassis/sl48_6x4.pmd\"\n\tcollision: \"/vehicle/truck/freightliner_cascadia2019/chassis/sl48_6x4.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/freightliner_cascadia2019/ui_shadow_m.tobj\"\n\textended_shadow_intensity: 1\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/freightliner_cascadia2019/ui_shadow/ui_shadow_m.pmd\"\n\n\ttank_size: 758\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4645\t# 10240 lb\n\tkerb_weight[]: 1787\t# 3940 lb\n\tkerb_weight[]: 1787\t# 3940 lb\n\n\tdefaults[]: \"/def/vehicle/truck/freightliner.cascadia2019/cabin/sleeper_48.sii\"\n\tdefaults[]: \"/def/vehicle/truck/freightliner.cascadia2019/accessory/hood/stock.sii\"\n\tdefaults[]: \"/def/vehicle/truck/freightliner.cascadia2019/accessory/mudflaps/standard.sii\"\n\tdefaults[]: \"/def/vehicle/truck/freightliner.cascadia2019/accessory/sideskirt/mid_200_uncover_alu.sii\"\n\tdefaults[]: \"/def/vehicle/truck/freightliner.cascadia2019/accessory/trlr_cables/stock.sii\"\n\n\tconflict_with[]: \"day.freightliner.cascadia2019.cabin\"\n\tconflict_with[]: \"s72_rr.freightliner.cascadia2019.cabin\"\n\tconflict_with[]: \"s72_xt.freightliner.cascadia2019.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_medium_6x4_200gal@@",
+    "model": "/vehicle/truck/freightliner_cascadia2019/chassis/sl48_6x4.pmd",
+    "variant": "default",
+    "tank_size": 758.0,
+    "price": 26200.0,
+    "unlock": 13.0
+   },
+   "8x6": null,
+   "chassis_count": 12
+  },
+  "freightliner.cascadia2024": {
+   "6x4": {
+    "file": "6x4_mid_200.sii",
+    "unit": "6x4m_200.freightliner.cascadia2024.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 6x4m_200.freightliner.cascadia2024.chassis\n{\n\tname: \"@@chassis_medium_6x4_200gal@@\"\n\tprice: 26200\n\tunlock: 13\n\tinfo[]: \"6x4\"\n\tinfo[]: \"100/100 @@gal@@\"\n\ticon: \"truck/freightliner_cascadia2024/chassis/sl48_6x4\"\n\tpart_type: factory\n\n\tmodel: \"/vehicle/truck/freightliner_cascadia2024/chassis/sl48_6x4.pmd\"\n\tcollision: \"/vehicle/truck/freightliner_cascadia2024/chassis/sl48_6x4.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/freightliner_cascadia2024/ui_shadow_m.tobj\"\n\textended_shadow_intensity: 1\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/freightliner_cascadia2024/ui_shadow/ui_shadow_m.pmd\"\n\n\tlamp_setup: \"/def/vehicle/truck/freightliner.cascadia2024/lamp_setup.sii\"\n\n\ttank_size: 758\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4645\t# 10240 lb\n\tkerb_weight[]: 1787\t# 3940 lb\n\tkerb_weight[]: 1787\t# 3940 lb\n\n\tdefaults[]: \"/def/vehicle/truck/freightliner.cascadia2024/cabin/sleeper_48.sii\"\n\tdefaults[]: \"/def/vehicle/truck/freightliner.cascadia2024/accessory/sideskirt/mid_200_aero_paint.sii\"\n\n\tconflict_with[]: \"day.freightliner.cascadia2024.cabin\"\n\tconflict_with[]: \"s72_rr.freightliner.cascadia2024.cabin\"\n\tconflict_with[]: \"s72_xt.freightliner.cascadia2024.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_medium_6x4_200gal@@",
+    "model": "/vehicle/truck/freightliner_cascadia2024/chassis/sl48_6x4.pmd",
+    "variant": "default",
+    "tank_size": 758.0,
+    "price": 26200.0,
+    "unlock": 13.0
+   },
+   "8x6": null,
+   "chassis_count": 12
+  },
+  "intnational.9900i": {
+   "6x4": {
+    "file": "chs_6x4_mid.sii",
+    "unit": "chs_6x4_m.intnational.9900i.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : chs_6x4_m.intnational.9900i.chassis\n{\n\tname: \"@@chassis_medium_6x4@@\"\n\tprice: 26200\n\tunlock: 10\n\tinfo[]: \"6x4\"\n\tinfo[]: \"120/120 @@gal@@\"\n\ticon: \"international_9900i/chs_6x4_m\"\n\n\tmodel: \"/vehicle/truck/intnational_9900i/chassis/chs_6x4_m.pmd\"\n\tcollision: \"/vehicle/truck/intnational_9900i/chassis/chs_6x4_m.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/intnational_9900i/ui_shadow_m.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/intnational_9900i/ui_shadow/ui_shadow_m.pmd\"\n\n\ttank_size: 909\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4924\t# 10860lb\n\tkerb_weight[]: 1916\t# 4220lb\n\tkerb_weight[]: 1916\t# 4220lb\n\n\tdefaults[]: \"/def/vehicle/truck/intnational.9900i/cabin/s51.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.9900i/accessory/bumper/standard.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.9900i/accessory/sideskirt/mid_base.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.9900i/accessory/tank/long_alu_240.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.9900i/accessory/trlr_cables/stock.sii\"\n\n\tconflict_with[]: \"day.intnational.9900i.cabin\"\n\tconflict_with[]: \"s72.intnational.9900i.cabin\"\n\n\tlamp_setup: \"/def/vehicle/truck/intnational.9900i/lamp_setup.sii\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_medium_6x4@@",
+    "model": "/vehicle/truck/intnational_9900i/chassis/chs_6x4_m.pmd",
+    "variant": "default",
+    "tank_size": 909.0,
+    "price": 26200.0,
+    "unlock": 10.0
+   },
+   "8x6": null,
+   "chassis_count": 3
+  },
+  "intnational.lonestar": {
+   "6x4": {
+    "file": "6x4_mid_120.sii",
+    "unit": "6x4m_120.intnational.lonestar.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 6x4m_120.intnational.lonestar.chassis\n{\n\tname: \"@@chassis_medium_6x4_240gal@@\"\n\tprice: 26200\n\tunlock: 13\n\tinfo[]: \"6x4\"\n\tinfo[]: \"120/120 @@gal@@\"\n\ticon: \"international_lonestar/chs_6x4_m_120\"\n\n\tmodel: \"/vehicle/truck/intnational_lonestar/chassis/chs_6x4_m.pmd\"\n\tcollision: \"/vehicle/truck/intnational_lonestar/chassis/chs_6x4_m.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/intnational_lonestar/ui_shadow_m.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/intnational_lonestar/ui_shadow/ui_shadow_m.pmd\"\n\n\ttank_size: 909\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4924\t# 10860lb\n\tkerb_weight[]: 1916\t# 4220lb\n\tkerb_weight[]: 1916\t# 4220lb\n\n\tdefaults[]: \"/def/vehicle/truck/intnational.lonestar/cabin/hirise.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.lonestar/accessory/bumper/standard.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.lonestar/accessory/exhaust/bottom.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.lonestar/accessory/mudflaps/standard.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.lonestar/accessory/trlr_cables/stock.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.lonestar/accessory/sideskirt/mid_120_alu.sii\"\n\n\tconflict_with[]: \"day.intnational.lonestar.cabin\"\n\tconflict_with[]: \"skyrise.intnational.lonestar.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_medium_6x4_240gal@@",
+    "model": "/vehicle/truck/intnational_lonestar/chassis/chs_6x4_m.pmd",
+    "variant": "default",
+    "tank_size": 909.0,
+    "price": 26200.0,
+    "unlock": 13.0
+   },
+   "8x6": {
+    "file": "8x4_mid_120.sii",
+    "unit": "8x4m_120.intnational.lonestar.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 8x4m_120.intnational.lonestar.chassis\n{\n\tname: \"@@chassis_medium_8x4_midlift_240gal@@\"\n\tprice: 35400\n\tunlock: 25\n\tinfo[]: \"8x4 @@midlift@@\"\n\tinfo[]: \"120/120 @@gal@@\"\n\ticon: \"international_lonestar/chs_8x4_l_120\"\n\n\tmodel: \"/vehicle/truck/intnational_lonestar/chassis/chs_8x4_m.pmd\"\n\tcollision: \"/vehicle/truck/intnational_lonestar/chassis/chs_8x4_m.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/intnational_lonestar/shadow_8x4_l.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/intnational_lonestar/ui_shadow/ui_shadow_8x4_l.pmd\"\n\n\ttank_size: 909\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tliftable_axle[]: false\n\tliftable_axle[]: true\n\tliftable_axle[]: false\n\tliftable_axle[]: false\n\n\tkerb_weight[]: 4924\t# 10860lb\n\tkerb_weight[]: 1516\t# 3340lb\n\tkerb_weight[]: 1916\t# 4220lb\n\tkerb_weight[]: 1916\t# 4220lb\n\n\tdefaults[]: \"/def/vehicle/truck/intnational.lonestar/cabin/hirise.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.lonestar/accessory/bumper/standard.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.lonestar/accessory/exhaust/bottom.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.lonestar/accessory/mudflaps/standard.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.lonestar/accessory/trlr_cables/stock.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.lonestar/accessory/sideskirt/mid_120_alu.sii\"\n\n\tconflict_with[]: \"day.intnational.lonestar.cabin\"\n\tconflict_with[]: \"skyrise.intnational.lonestar.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 4,
+    "powered": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_medium_8x4_midlift_240gal@@",
+    "model": "/vehicle/truck/intnational_lonestar/chassis/chs_8x4_m.pmd",
+    "variant": "default",
+    "tank_size": 909.0,
+    "price": 35400.0,
+    "unlock": 25.0
+   },
+   "chassis_count": 18
+  },
+  "intnational.lt": {
+   "6x4": {
+    "file": "6x4_mid.sii",
+    "unit": "6x4m.intnational.lt.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 6x4m.intnational.lt.chassis\n{\n\tname: \"@@chassis_medium_6x4@@\"\n\tprice: 26200\n\tunlock: 13\n\tinfo[]: \"6x4\"\n\tinfo[]: \"120/120 @@gal@@\"\n\ticon: \"international_lt/chs_6x4_m\"\n\n\tmodel: \"/vehicle/truck/intnational_lt/chassis/chs_6x4_m.pmd\"\n\tcollision: \"/vehicle/truck/intnational_lt/chassis/chs_6x4_m.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/intnational_lt/ui_shadow_m.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/intnational_lt/ui_shadow/ui_shadow_m.pmd\"\n\n\ttank_size: 908.5\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4924\t# 10860lb\n\tkerb_weight[]: 1916\t# 4220lb\n\tkerb_weight[]: 1916\t# 4220lb\n\n\tdefaults[]: \"/def/vehicle/truck/intnational.lt/cabin/hirise.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.lt/accessory/sideskirt/mid_fender_plast.sii\"\n\tdefaults[]: \"/def/vehicle/truck/intnational.lt/accessory/tank/alu_240.sii\"\n\n\tconflict_with[]: \"day.intnational.lt.cabin\"\n\tconflict_with[]: \"skyrise.intnational.lt.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_medium_6x4@@",
+    "model": "/vehicle/truck/intnational_lt/chassis/chs_6x4_m.pmd",
+    "variant": "default",
+    "tank_size": 908.5,
+    "price": 26200.0,
+    "unlock": 13.0
+   },
+   "8x6": null,
+   "chassis_count": 7
+  },
+  "kenworth.t680": {
+   "6x4": {
+    "file": "short2.sii",
+    "unit": "short2.kenworth.t680.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : short2.kenworth.t680.chassis\n{\n\tname: \"@@chassis_short_6x4_200gal@@\"\n\tprice: 23550\n\tunlock: 8\n\tinfo[]: \"6x4\"\n\tinfo[]: \"100/100 @@gal@@\"\n\ticon: \"kenworth_t680/frame_short\"\n\n\tmodel: \"/vehicle/truck/kenworth_t680/truck.pmd\"\n\tcollision: \"/vehicle/truck/kenworth_t680/truck.pmc\"\n\tvariant: chs_short\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/kenworth_t680/shadow_s.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/kenworth_t680/ui_shadow_short.pmd\"\n\n\ttank_size: 758\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4645\t# 10220lb\n\tkerb_weight[]: 1805\t# 3970lb\n\tkerb_weight[]: 1805\t# 3970lb\n\n\tdefaults[]: \"/def/vehicle/truck/kenworth.t680/cabin/duty.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.t680/accessory/sideskirt/shape04.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.t680/accessory/exhaust/shape05.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.t680/accessory/trlr_cables/stock.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.t680/accessory/mudflaps/shape01.sii\"\n\n\tconflict_with[]: \"standard.kenworth.t680.cabin\"\n\tconflict_with[]: \"exclusive.kenworth.t680.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_short_6x4_200gal@@",
+    "model": "/vehicle/truck/kenworth_t680/truck.pmd",
+    "variant": "chs_short",
+    "tank_size": 758.0,
+    "price": 23550.0,
+    "unlock": 8.0
+   },
+   "8x6": null,
+   "chassis_count": 12
+  },
+  "kenworth.t680_2022": {
+   "6x4": {
+    "file": "day_179_6x4.sii",
+    "unit": "dc_179_6x4.kenworth.t680_2022.chassis",
+    "text": "SiiNunit\n{\n\naccessory_chassis_data : dc_179_6x4.kenworth.t680_2022.chassis\n{\n\tname: \"@@chassis_6x4_179in_mx_optimized@@\"\n\tprice: 21200\n\tunlock: 0\n\tinfo[]: \"6x4\"\n\ticon: \"truck/kenworth_t680_2022/chassis/dc_179_6x4\"\n\tpart_type: factory\n\n\tmodel: \"/vehicle/truck/kenworth_t680_2022/chassis/dc_179_6x4.pmd\"\n\tcollision: \"/vehicle/truck/kenworth_t680_2022/chassis/dc_179_6x4.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/kenworth_t680_2022/shadow_dc_179_6x4.tobj\"\n\textended_shadow_intensity: 1.5\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/kenworth_t680_2022/ui_shadow/dc_179_6x4.pmd\"\n\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4645\t# 10220lb\n\tkerb_weight[]: 1805\t# 3970lb\n\tkerb_weight[]: 1805\t# 3970lb\n\n\tdefaults[]: \"/def/vehicle/truck/kenworth.t680_2022/accessory/bumper/standard_plastic_fog.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.t680_2022/cabin/day.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.t680_2022/accessory/f_light_chs/halogen.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.t680_2022/accessory/hood/short.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.t680_2022/accessory/r_bumper/standard_led.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.t680_2022/accessory/sideskirt/day_short_paint.sii\"\n\n\tsuitable_for[]: \"day.kenworth.t680_2022.cabin\"\n\tlamp_setup: \"/def/vehicle/truck/kenworth.t680_2022/lamp_setup.sii\"\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_6x4_179in_mx_optimized@@",
+    "model": "/vehicle/truck/kenworth_t680_2022/chassis/dc_179_6x4.pmd",
+    "variant": "default",
+    "tank_size": 0,
+    "price": 21200.0,
+    "unlock": 0.0
+   },
+   "8x6": null,
+   "chassis_count": 6
+  },
+  "kenworth.w900": {
+   "6x4": {
+    "file": "6x4_mid.sii",
+    "unit": "6x4m.kenworth.w900.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 6x4m.kenworth.w900.chassis\n{\n\tname: \"@@chassis_medium_6x4@@\"\n\tprice: 26200\n\tunlock: 13\n\tinfo[]: \"6x4\"\n\ticon: \"truck/kenworth_w900/chassis/mid_6x4\"\n\tpart_type: factory\n\n\tmodel: \"/vehicle/truck/kenworth_w900/chassis/mid_6x4.pmd\"\n\tcollision: \"/vehicle/truck/kenworth_w900/chassis/mid_6x4.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/kenworth_w900/fakeshadow_mid_6x.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/kenworth_w900/ui_shadow/ui_shadow_mid_6x.pmd\"\n\n\ttank_size: 833\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 5202\t# 11445lb\n\tkerb_weight[]: 2027\t# 4460lb\n\tkerb_weight[]: 2027\t# 4460lb\n\n\tdefaults[]: \"/def/vehicle/truck/kenworth.w900/cabin/s72.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.w900/accessory/tank/aluminium_mid_235.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.w900/accessory/trlr_cables/stock.sii\"\n\n\tconflict_with[]: \"day.kenworth.w900.cabin\"\n\tconflict_with[]: \"s86.kenworth.w900.cabin\"\n\n\tlamp_setup: \"/def/vehicle/truck/kenworth.w900/lamp_setup.sii\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_medium_6x4@@",
+    "model": "/vehicle/truck/kenworth_w900/chassis/mid_6x4.pmd",
+    "variant": "default",
+    "tank_size": 833.0,
+    "price": 26200.0,
+    "unlock": 13.0
+   },
+   "8x6": {
+    "file": "8x6_mid.sii",
+    "unit": "8x6m.kenworth.w900.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 8x6m.kenworth.w900.chassis\n{\n\tname: \"@@chassis_medium_8x6@@\"\n\tprice: 32500\n\tunlock: 25\n\tinfo[]: \"8x6\"\n\ticon: \"truck/kenworth_w900/chassis/mid_8x6\"\n\tpart_type: factory\n\n\tmodel: \"/vehicle/truck/kenworth_w900/chassis/mid_8x6.pmd\"\n\tcollision: \"/vehicle/truck/kenworth_w900/chassis/mid_8x6.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/kenworth_w900/fakeshadow_mid_8x.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/kenworth_w900/ui_shadow/ui_shadow_mid_8x.pmd\"\n\n\ttank_size: 833\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 5202\t# 11445lb\n\tkerb_weight[]: 2027\t# 4460lb\n\tkerb_weight[]: 2027\t# 4460lb\n\tkerb_weight[]: 2027\t# 4460lb\n\n\tdefaults[]: \"/def/vehicle/truck/kenworth.w900/cabin/s72.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.w900/accessory/tank/aluminium_mid_235.sii\"\n\tdefaults[]: \"/def/vehicle/truck/kenworth.w900/accessory/trlr_cables/stock.sii\"\n\n\tconflict_with[]: \"day.kenworth.w900.cabin\"\n\tconflict_with[]: \"s86.kenworth.w900.cabin\"\n\n\tlamp_setup: \"/def/vehicle/truck/kenworth.w900/lamp_setup.sii\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 4,
+    "powered": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "name": "@@chassis_medium_8x6@@",
+    "model": "/vehicle/truck/kenworth_w900/chassis/mid_8x6.pmd",
+    "variant": "default",
+    "tank_size": 833.0,
+    "price": 32500.0,
+    "unlock": 25.0
+   },
+   "chassis_count": 17
+  },
+  "mack.anthem": {
+   "6x4": {
+    "file": "6x4_mid_93.sii",
+    "unit": "6x4m_93.mack.anthem.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 6x4m_93.mack.anthem.chassis\n{\n\tname: \"@@chassis_medium_6x4_186gal@@\"\n\tprice: 26200\n\tunlock: 13\n\tinfo[]: \"6x4\"\n\tinfo[]: \"93/93 @@gal@@\"\n\ticon: \"mack_anthem/chs_6x4_s48\"\n\n\tmodel: \"/vehicle/truck/mack_anthem/chassis/chs_6x4_s48.pmd\"\n\tcollision: \"/vehicle/truck/mack_anthem/chassis/chs_6x4_s48.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/mack_anthem/ui_shdw_s48.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/mack_anthem/ui_shadow/ui_shdw_mid.pmd\"\n\n\ttank_size: 705\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4645\t# 10240lb\n\tkerb_weight[]: 1787\t# 3940lb\n\tkerb_weight[]: 1787\t# 3940lb\n\n\tdefaults[]: \"/def/vehicle/truck/mack.anthem/cabin/sleeper_48.sii\"\n\tdefaults[]: \"/def/vehicle/truck/mack.anthem/accessory/bumper/plastic.sii\"\n\tdefaults[]: \"/def/vehicle/truck/mack.anthem/accessory/exhaust/bottom.sii\"\n\tdefaults[]: \"/def/vehicle/truck/mack.anthem/accessory/mudflaps/standard_mack.sii\"\n\tdefaults[]: \"/def/vehicle/truck/mack.anthem/accessory/trlr_cables/stock.sii\"\n\tdefaults[]: \"/def/vehicle/truck/mack.anthem/accessory/sideskirt/mid_93_paint.sii\"\n\tdefaults[]: \"/def/vehicle/truck/mack.anthem/paint_job/color1.sii\"\n\n\tconflict_with[]: \"s70.mack.anthem.cabin\"\n\tconflict_with[]: \"day.mack.anthem.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_medium_6x4_186gal@@",
+    "model": "/vehicle/truck/mack_anthem/chassis/chs_6x4_s48.pmd",
+    "variant": "default",
+    "tank_size": 705.0,
+    "price": 26200.0,
+    "unlock": 13.0
+   },
+   "8x6": null,
+   "chassis_count": 19
+  },
+  "mack.pinnacle": {
+   "6x4": {
+    "file": "6x4_mid.sii",
+    "unit": "6x4m.mack.pinnacle.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 6x4m.mack.pinnacle.chassis\n{\n\tname: \"@@chassis_medium_6x4@@\"\n\tprice: 26200\n\tunlock: 13\n\tinfo[]: \"6x4\"\n\tinfo[]: \"93/93 @@gal@@\"\n\ticon: \"mack_pinnacle/chs_6x4_s48\"\n\n\tmodel: \"/vehicle/truck/mack_pinnacle/chassis/chs_6x4_s48.pmd\"\n\tcollision: \"/vehicle/truck/mack_pinnacle/chassis/chs_6x4_s48.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/mack_pinnacle/ui_shdw_s48.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/mack_pinnacle/ui_shadow/ui_shdw_mid.pmd\"\n\n\ttank_size: 886\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4645\t# 10240lb\n\tkerb_weight[]: 1787\t# 3940lb\n\tkerb_weight[]: 1787\t# 3940lb\n\n\tdefaults[]: \"/def/vehicle/truck/mack.pinnacle/cabin/sleeper_48.sii\"\n\tdefaults[]: \"/def/vehicle/truck/mack.pinnacle/accessory/tank/chrome_93_93.sii\"\n\tdefaults[]: \"/def/vehicle/truck/mack.pinnacle/paint_job/color1.sii\"\n\n\tconflict_with[]: \"s70.mack.pinnacle.cabin\"\n\tconflict_with[]: \"day.mack.pinnacle.cabin\"\n\n\tlamp_setup: \"/def/vehicle/truck/mack.pinnacle/lamp_setup.sii\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_medium_6x4@@",
+    "model": "/vehicle/truck/mack_pinnacle/chassis/chs_6x4_s48.pmd",
+    "variant": "default",
+    "tank_size": 886.0,
+    "price": 26200.0,
+    "unlock": 13.0
+   },
+   "8x6": null,
+   "chassis_count": 9
+  },
+  "peterbilt.389": {
+   "6x4": {
+    "file": "short2.sii",
+    "unit": "short2.peterbilt.389.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : short2.peterbilt.389.chassis\n{\n\tname: \"@@chassis_short_6x4_200gal@@\"\n\tprice: 23550\n\tunlock: 8\n\tinfo[]: \"6x4\"\n\tinfo[]: \"100/100 @@gal@@\"\n\ticon: \"peterbilt_389/frame_a\"\n\n\tmodel: \"/vehicle/truck/peterbilt_389/truck.pmd\"\n\tcollision: \"/vehicle/truck/peterbilt_389/truck.pmc\"\n\tvariant: chas_a\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/peterbilt_389/shadow_a.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/peterbilt_389/ui_shadow_a.pmd\"\n\n\ttank_size: 758\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4645\t# 10220lb\n\tkerb_weight[]: 1805\t# 3970lb\n\tkerb_weight[]: 1805\t# 3970lb\n\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.389/cabin/duty.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.389/accessory/bumper/shape01.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.389/accessory/sideskirt/shape01a.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.389/accessory/exhaust/shape01.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.389/accessory/mudflaps/shape01.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.389/accessory/trlr_cables/stock.sii\"\n\n\tconflict_with[]: \"standard.peterbilt.389.cabin\"\n\tconflict_with[]: \"exclusive.peterbilt.389.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_short_6x4_200gal@@",
+    "model": "/vehicle/truck/peterbilt_389/truck.pmd",
+    "variant": "chas_a",
+    "tank_size": 758.0,
+    "price": 23550.0,
+    "unlock": 8.0
+   },
+   "8x6": {
+    "file": "short2_8x6.sii",
+    "unit": "short2_8x6.peterbilt.389.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : short2_8x6.peterbilt.389.chassis\n{\n\tname: \"@@chassis_short_8x6_200gal@@\"\n\tprice: 30200\n\tunlock: 22\n\tinfo[]: \"8x6\"\n\tinfo[]: \"100/100 @@gal@@\"\n\ticon: \"peterbilt_389/frame_a_8x6\"\n\n\tmodel: \"/vehicle/truck/peterbilt_389/truck.pmd\"\n\tcollision: \"/vehicle/truck/peterbilt_389/truck.pmc\"\n\tvariant: chas_8x6_a\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/peterbilt_389/shadow_8x6_a.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/peterbilt_389/ui_shadow_8x6_a.pmd\"\n\n\ttank_size: 758\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4645\t# 10220lb\n\tkerb_weight[]: 1805\t# 3970lb\n\tkerb_weight[]: 1805\t# 3970lb\n\tkerb_weight[]: 1805\t# 3970lb\n\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.389/cabin/duty.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.389/accessory/bumper/shape01.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.389/accessory/sideskirt/shape01a.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.389/accessory/exhaust/shape01.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.389/accessory/mudflaps/shape01.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.389/accessory/trlr_cables/stock.sii\"\n\n\tconflict_with[]: \"standard.peterbilt.389.cabin\"\n\tconflict_with[]: \"exclusive.peterbilt.389.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 4,
+    "powered": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "name": "@@chassis_short_8x6_200gal@@",
+    "model": "/vehicle/truck/peterbilt_389/truck.pmd",
+    "variant": "chas_8x6_a",
+    "tank_size": 758.0,
+    "price": 30200.0,
+    "unlock": 22.0
+   },
+   "chassis_count": 18
+  },
+  "peterbilt.579": {
+   "6x4": {
+    "file": "short2.sii",
+    "unit": "short2.peterbilt.579.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : short2.peterbilt.579.chassis\n{\n\tname: \"@@chassis_short_6x4_200gal@@\"\n\tprice: 23550\n\tunlock: 8\n\tinfo[]: \"6x4\"\n\tinfo[]: \"100/100 @@gal@@\"\n\ticon: \"peterbilt_579/frame_short\"\n\n\tmodel: \"/vehicle/truck/peterbilt_579/truck.pmd\"\n\tcollision: \"/vehicle/truck/peterbilt_579/truck.pmc\"\n\tvariant: chs_short\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/peterbilt_579/shadow_s.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/peterbilt_579/ui_shadow_short.pmd\"\n\n\ttank_size: 758\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4645\t# 10220lb\n\tkerb_weight[]: 1805\t# 3970lb\n\tkerb_weight[]: 1805\t# 3970lb\n\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.579/cabin/duty.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.579/accessory/sideskirt/shape01.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.579/paint_job/color2.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.579/accessory/exhaust/shape05.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.579/accessory/trlr_cables/stock.sii\"\n\tdefaults[]: \"/def/vehicle/truck/peterbilt.579/accessory/mudflaps/shape01.sii\"\n\n\tconflict_with[]: \"standard.peterbilt.579.cabin\"\n\tconflict_with[]: \"exclusive.peterbilt.579.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_short_6x4_200gal@@",
+    "model": "/vehicle/truck/peterbilt_579/truck.pmd",
+    "variant": "chs_short",
+    "tank_size": 758.0,
+    "price": 23550.0,
+    "unlock": 8.0
+   },
+   "8x6": null,
+   "chassis_count": 12
+  },
+  "volvo.vnl": {
+   "6x4": {
+    "file": "short2.sii",
+    "unit": "short2.volvo.vnl.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : short2.volvo.vnl.chassis\n{\n\tname: \"@@chassis_short_6x4_200gal@@\"\n\tprice: 23550\n\tunlock: 8\n\tinfo[]: \"6x4\"\n\tinfo[]: \"100/100 @@gal@@\"\n\ticon: \"volvo_vnl/frame01\"\n\n\tmodel: \"/vehicle/truck/volvo_vnl/truck.pmd\"\n\tcollision: \"/vehicle/truck/volvo_vnl/truck.pmc\"\n\tvariant: chs_shrt\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/volvo_vnl/shadow_s.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/volvo_vnl/ui_shadow_short.pmd\"\n\n\ttank_size: 758\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4645\t# 10220lb\n\tkerb_weight[]: 1805\t# 3970lb\n\tkerb_weight[]: 1805\t# 3970lb\n\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/cabin/duty.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/accessory/bumper/shape01.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/accessory/sideskirt/shape02.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/accessory/sideskrt_bar/shape04.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/accessory/exhaust/shape04.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/accessory/mudflaps/shape01.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/accessory/trlr_cables/stock.sii\"\n\n\tconflict_with[]: \"standard.volvo.vnl.cabin\"\n\tconflict_with[]: \"exclusive.volvo.vnl.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_short_6x4_200gal@@",
+    "model": "/vehicle/truck/volvo_vnl/truck.pmd",
+    "variant": "chs_shrt",
+    "tank_size": 758.0,
+    "price": 23550.0,
+    "unlock": 8.0
+   },
+   "8x6": {
+    "file": "short2_8x4.sii",
+    "unit": "short2_8x4.volvo.vnl.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : short2_8x4.volvo.vnl.chassis\n{\n\tname: \"@@chassis_short_8x4_midlift_200gal@@\"\n\tprice: 30200\n\tunlock: 22\n\tinfo[]: \"8x4 @@midlift@@\"\n\tinfo[]: \"100/100 @@gal@@\"\n\ticon: \"volvo_vnl/frame_8x4s\"\n\n\tmodel: \"/vehicle/truck/volvo_vnl/truck.pmd\"\n\tcollision: \"/vehicle/truck/volvo_vnl/truck.pmc\"\n\tvariant: chs_shrt_84\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/volvo_vnl/shadow_8x4_short.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/volvo_vnl/ui_shadow_8x4_short.pmd\"\n\n\ttank_size: 758\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tliftable_axle[]: false\n\tliftable_axle[]: true\n\tliftable_axle[]: false\n\tliftable_axle[]: false\n\n\tkerb_weight[]: 4645\t# 10220lb\n\tkerb_weight[]: 1406\t# 3100lb\n\tkerb_weight[]: 1805\t# 3970lb\n\tkerb_weight[]: 1805\t# 3970lb\n\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/cabin/duty.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/accessory/bumper/shape01.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/accessory/sideskirt/shape02.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/accessory/sideskrt_bar/shape04.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/accessory/exhaust/shape04.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/accessory/mudflaps/shape01.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl/accessory/trlr_cables/stock.sii\"\n\n\tconflict_with[]: \"standard.volvo.vnl.cabin\"\n\tconflict_with[]: \"exclusive.volvo.vnl.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 4,
+    "powered": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_short_8x4_midlift_200gal@@",
+    "model": "/vehicle/truck/volvo_vnl/truck.pmd",
+    "variant": "chs_shrt_84",
+    "tank_size": 758.0,
+    "price": 30200.0,
+    "unlock": 22.0
+   },
+   "chassis_count": 16
+  },
+  "volvo.vnl2018": {
+   "6x4": {
+    "file": "6x4_l.sii",
+    "unit": "6x4_l.volvo.vnl2018.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 6x4_l.volvo.vnl2018.chassis\n{\n\tname: \"@@chassis_long_6x4@@\"\n\tprice: 29200\n\tunlock: 23\n\tinfo[]: \"@@chassis_6x4@@\"\n\ticon: \"truck/volvo_vnl2018/chassis/chs_6x4_860\"\n\tpart_type: factory\n\n\tmodel: \"/vehicle/truck/volvo_vnl2018/chassis/chs_6x4_860.pmd\"\n\tcollision: \"/vehicle/truck/volvo_vnl2018/chassis/chs_6x4_860.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/volvo_vnl2018/uis_860.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/volvo_vnl2018/ui_shadow/shadow_860.pmd\"\n\n\ttank_size: 909\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4645\t# 10220lb\n\tkerb_weight[]: 1805\t# 3970lb\n\tkerb_weight[]: 1805\t# 3970lb\n\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl2018/cabin/s860.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl2018/accessory/r_chs_cover/stock_long.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl2018/accessory/tank/alu_225_long.sii\"\n\n\tconflict_with[]: \"day.volvo.vnl2018.cabin\"\n\tconflict_with[]: \"s740.volvo.vnl2018.cabin\"\n\n//\tlamp_setup: \"/def/vehicle/truck/volvo.vnl2018/lamp_setup.sii\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_long_6x4@@",
+    "model": "/vehicle/truck/volvo_vnl2018/chassis/chs_6x4_860.pmd",
+    "variant": "default",
+    "tank_size": 909.0,
+    "price": 29200.0,
+    "unlock": 23.0
+   },
+   "8x6": null,
+   "chassis_count": 9
+  },
+  "volvo.vnl2025": {
+   "6x4": {
+    "file": "42_194_6x4.sii",
+    "unit": "42_194_6x4.volvo.vnl2025.chassis",
+    "text": "SiiNunit\n{\n\naccessory_chassis_data : 42_194_6x4.volvo.vnl2025.chassis\n{\n\tname: \"@@chassis_6x4_194in@@\"\n\tprice: 26200\n\tunlock: 13\n\tinfo[]: \"@@chassis_6x4@@\"\n\ticon: \"truck/volvo_vnl2025/chassis/s42_194_6x4\"\n\tpart_type: factory\n\n\tmodel: \"/vehicle/truck/volvo_vnl2025/chassis/s42_194_6x4.pmd\"\n\tcollision: \"/vehicle/truck/volvo_vnl2025/chassis/s42_194_6x4.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/volvo_vnl2025/ui_shadow_mid.tobj\"\n\textended_shadow_intensity: 1.5\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/volvo_vnl2025/ui_shadow/s42_220_6xx.pmd\"\n\n\ttank_size: 665\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4863\n\tkerb_weight[]: 2082\n\tkerb_weight[]: 2082\n\n\tlamp_setup: \"/def/vehicle/truck/volvo.vnl2025/lamp_setup.sii\"\n\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl2025/cabin/42m.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl2025/accessory/exhaust/bottom_42.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl2025/accessory/r_bumper/modern.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl2025/accessory/sideskirt/standard_plastic_42.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl2025/accessory/tank/mid_175_aluminum_sideskirt.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnl2025/accessory/trlr_cables/sleeper.sii\"\n\n\tsuitable_for[]: \"42m.volvo.vnl2025.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_6x4_194in@@",
+    "model": "/vehicle/truck/volvo_vnl2025/chassis/s42_194_6x4.pmd",
+    "variant": "default",
+    "tank_size": 665.0,
+    "price": 26200.0,
+    "unlock": 13.0
+   },
+   "8x6": null,
+   "chassis_count": 6
+  },
+  "volvo.vnr_e": {
+   "6x4": {
+    "file": "chs_6x2_s.sii",
+    "unit": "6x2_s.volvo.vnr_e.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 6x2_s.volvo.vnr_e.chassis\n{\n\tname: \"@@chassis_6x2_midlift@@\"\n\tprice: 20200\n\tunlock: 2\n\tinfo[]: \"@@chassis_6x2_midlift@@\"\n\ticon: \"truck/volvo_vnr_e/chassis/chs_6x2\"\n\tpart_type: factory\n\n\tmodel: \"/vehicle/truck/volvo_vnr_e/chassis/chs_6x2.pmd\"\n\tcollision: \"/vehicle/truck/volvo_vnr_e/chassis/chs_6x2.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/volvo_vnr_e/uis_740.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/volvo_vnr_e/ui_shadow/shadow_6x2.pmd\"\n\n\ttank_size: 565\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\n\tliftable_axle[]: false\n\tliftable_axle[]: true\n\tliftable_axle[]: false\n\n\tkerb_weight[]: 5545\t# 12220lb\n\tkerb_weight[]: 2705\t# 5970lb\n\tkerb_weight[]: 2705\t# 5970lb\n\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnr_e/accessory/r_chs_cover/std_6x2.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnr_e/accessory/mudguard/standard.sii\"\n\tdefaults[]: \"/def/vehicle/truck/volvo.vnr_e/accessory/sideskirt/plastic.sii\"\n\n//\tlamp_setup: \"/def/vehicle/truck/volvo.vnr_e/lamp_setup.sii\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     false,
+     true
+    ],
+    "name": "@@chassis_6x2_midlift@@",
+    "model": "/vehicle/truck/volvo_vnr_e/chassis/chs_6x2.pmd",
+    "variant": "default",
+    "tank_size": 565.0,
+    "price": 20200.0,
+    "unlock": 2.0
+   },
+   "8x6": null,
+   "chassis_count": 1
+  },
+  "westernstar.49x": {
+   "6x4": {
+    "file": "6x4_mid_100.sii",
+    "unit": "6x4m_100.westernstar.49x.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 6x4m_100.westernstar.49x.chassis\n{\n\tname: \"@@chassis_medium_6x4_sfa_200gal@@\"\n\tprice: 26200\n\tunlock: 13\n\tinfo[]: \"6x4 SFA\"\n\tinfo[]: \"100/100 @@gal@@\"\n\ticon: \"truck/westernstar_49x/chassis/icon_6x4_100mid\"\n\tpart_type: factory\n\n\tmodel: \"/vehicle/truck/westernstar_49x/chassis/chs_6x4m_jost.pmd\"\n\tcollision: \"/vehicle/truck/westernstar_49x/chassis/chs_6x4m_jost.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/westernstar_49x/ui_shadow_m.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/westernstar_49x/ui_shadow/ui_shadow_m.pmd\"\n\n\ttank_size: 758\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4645\t# 10220lb\n\tkerb_weight[]: 1805\t# 3970lb\n\tkerb_weight[]: 1805\t# 3970lb\n\n\tdefaults[]: \"/def/vehicle/truck/westernstar.49x/cabin/s48.sii\"\n\tdefaults[]: \"/def/vehicle/truck/westernstar.49x/accessory/bumper/stock.sii\"\n\tdefaults[]: \"/def/vehicle/truck/westernstar.49x/accessory/f_light_chs/stock.sii\"\n\tdefaults[]: \"/def/vehicle/truck/westernstar.49x/accessory/hood/stock.sii\"\n\tdefaults[]: \"/def/vehicle/truck/westernstar.49x/accessory/sideskirt/mid_100_alu.sii\"\n\n\tconflict_with[]: \"day.westernstar.49x.cabin\"\n\tconflict_with[]: \"daysb.westernstar.49x.cabin\"\n\tconflict_with[]: \"s72.westernstar.49x.cabin\"\n\tconflict_with[]: \"s72sb.westernstar.49x.cabin\"\n\tconflict_with[]: \"s48sb.westernstar.49x.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_medium_6x4_sfa_200gal@@",
+    "model": "/vehicle/truck/westernstar_49x/chassis/chs_6x4m_jost.pmd",
+    "variant": "default",
+    "tank_size": 758.0,
+    "price": 26200.0,
+    "unlock": 13.0
+   },
+   "8x6": {
+    "file": "8x6_mid_125.sii",
+    "unit": "8x6m_125.westernstar.49x.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 8x6m_125.westernstar.49x.chassis\n{\n\tname: \"@@chassis_medium_8x6_sfa_250gal@@\"\n\tprice: 35700\n\tunlock: 25\n\tinfo[]: \"8x6 SFA\"\n\tinfo[]: \"125/125 @@gal@@\"\n\ticon: \"truck/westernstar_49x/chassis/icon_8x6_125mid\"\n\tpart_type: factory\n\n\tmodel: \"/vehicle/truck/westernstar_49x/chassis/chs_8x6m_jost.pmd\"\n\tcollision: \"/vehicle/truck/westernstar_49x/chassis/chs_8x6m_jost.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/westernstar_49x/ui_shadow_8x6_l.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/westernstar_49x/ui_shadow/ui_shadow_8x6_l.pmd\"\n\n\ttank_size: 947\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4924\t# 10860lb\n\tkerb_weight[]: 1916\t# 4220lb\n\tkerb_weight[]: 1916\t# 4220lb\n\tkerb_weight[]: 1916\t# 4220lb\n\n\tdefaults[]: \"/def/vehicle/truck/westernstar.49x/cabin/s48.sii\"\n\tdefaults[]: \"/def/vehicle/truck/westernstar.49x/accessory/bumper/stock.sii\"\n\tdefaults[]: \"/def/vehicle/truck/westernstar.49x/accessory/f_light_chs/stock.sii\"\n\tdefaults[]: \"/def/vehicle/truck/westernstar.49x/accessory/hood/stock.sii\"\n\tdefaults[]: \"/def/vehicle/truck/westernstar.49x/accessory/sideskirt/mid_125_alu.sii\"\n\n\tconflict_with[]: \"day.westernstar.49x.cabin\"\n\tconflict_with[]: \"daysb.westernstar.49x.cabin\"\n\tconflict_with[]: \"s72.westernstar.49x.cabin\"\n\tconflict_with[]: \"s72sb.westernstar.49x.cabin\"\n\tconflict_with[]: \"s48sb.westernstar.49x.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 4,
+    "powered": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "name": "@@chassis_medium_8x6_sfa_250gal@@",
+    "model": "/vehicle/truck/westernstar_49x/chassis/chs_8x6m_jost.pmd",
+    "variant": "default",
+    "tank_size": 947.0,
+    "price": 35700.0,
+    "unlock": 25.0
+   },
+   "chassis_count": 36
+  },
+  "westernstar.5700xe": {
+   "6x4": {
+    "file": "6x4_l.sii",
+    "unit": "6x4_l.westernstar.5700xe.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 6x4_l.westernstar.5700xe.chassis\n{\n\tname: \"@@chassis_long_6x4@@\"\n\tprice: 30200\n\tunlock: 23\n\tinfo[]: \"@@chassis_6x4@@\"\n\ticon: \"westernstar_5700xe/chs_6x4_l\"\n\tpart_type: factory\n\n\tmodel: \"/vehicle/truck/westernstar_5700xe/chassis/chs_6x4_l.pmd\"\n\tcollision: \"/vehicle/truck/westernstar_5700xe/chassis/chs_6x4_l.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/westernstar_5700xe/ui_shadow_l.tobj\"\n\textended_shadow_intensity: 1.0\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/westernstar_5700xe/ui_shadow/ui_shadow_l.pmd\"\n\n\ttank_size: 909\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4863\t# 10720 lb\n\tkerb_weight[]: 2082\t# 4590 lb\n\tkerb_weight[]: 2082\t# 4590 lb\n\n\tdefaults[]: \"/def/vehicle/truck/westernstar.5700xe/cabin/s82.sii\"\n\tdefaults[]: \"/def/vehicle/truck/westernstar.5700xe/accessory/exhaust/stock_s82.sii\"\n\tdefaults[]: \"/def/vehicle/truck/westernstar.5700xe/accessory/sideskirt/base_sleeper.sii\"\n\tdefaults[]: \"/def/vehicle/truck/westernstar.5700xe/accessory/tank/chrome_240.sii\"\n\n\tconflict_with[]: \"day.westernstar.5700xe.cabin\"\n\tconflict_with[]: \"s54.westernstar.5700xe.cabin\"\n\n\tlamp_setup: \"/def/vehicle/truck/westernstar.5700xe/lamp_setup.sii\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_long_6x4@@",
+    "model": "/vehicle/truck/westernstar_5700xe/chassis/chs_6x4_l.pmd",
+    "variant": "default",
+    "tank_size": 909.0,
+    "price": 30200.0,
+    "unlock": 23.0
+   },
+   "8x6": null,
+   "chassis_count": 6
+  },
+  "westernstar.57x": {
+   "6x4": {
+    "file": "6x4_long.sii",
+    "unit": "6x4l.westernstar.57x.chassis",
+    "text": "SiiNunit\n{\naccessory_chassis_data : 6x4l.westernstar.57x.chassis\n{\n\tname: \"@@chassis_long_6x4@@\"\n\tprice: 30200\n\tunlock: 23\n\tinfo[]: \"@@chassis_6x4@@\"\n\ticon: \"truck/westernstar_57x/chassis/sl72_6x4\"\n\tpart_type: factory\n\n\tmodel: \"/vehicle/truck/westernstar_57x/chassis/sl72_6x4.pmd\"\n\tcollision: \"/vehicle/truck/westernstar_57x/chassis/sl72_6x4.pmc\"\n\tvariant: default\n\tlook: default\n\n\textended_shadow_texture: \"/vehicle/truck/westernstar_57x/ui_shadow_l.tobj\"\n\textended_shadow_intensity: 1\n\textended_shadow_fadeout_start: 10\n\textended_shadow_fadeout_length: 0\n\tui_shadow: \"/vehicle/truck/westernstar_57x/ui_shadow/ui_shadow_l.pmd\"\n\n\ttank_size: 758\n\tair_tank_pressure: 8.5\n\tnominal_voltage: 12\n\n\tresidual_travel[]: 0.1\n\tresidual_travel[]: 0.088\n\tresidual_travel[]: 0.088\n\n\tpowered_axle[]: false\n\tpowered_axle[]: true\n\tpowered_axle[]: true\n\n\tkerb_weight[]: 4863\t# 10720 lb\n\tkerb_weight[]: 2082\t# 4590 lb\n\tkerb_weight[]: 2082\t# 4590 lb\n\n\tdefaults[]: \"/def/vehicle/truck/westernstar.57x/cabin/sleeper_72_rr.sii\"\n\tdefaults[]: \"/def/vehicle/truck/westernstar.57x/accessory/tank/long_alu_200.sii\"\n\n\tconflict_with[]: \"day.westernstar.57x.cabin\"\n\n@include \"sound.sui\"\n}\n}\n",
+    "axles": 3,
+    "powered": [
+     false,
+     true,
+     true
+    ],
+    "name": "@@chassis_long_6x4@@",
+    "model": "/vehicle/truck/westernstar_57x/chassis/sl72_6x4.pmd",
+    "variant": "default",
+    "tank_size": 758.0,
+    "price": 30200.0,
+    "unlock": 23.0
+   },
+   "8x6": null,
+   "chassis_count": 4
+  }
+ }
+}

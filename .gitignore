@@ -1,1 +1,15 @@
 KunPengEVTune
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Runtime output
+KunPengStudio/output/*
+KunPengStudio/projects/*
+*.kpstudio
+*.scs
+
+# Large generated game extraction (only the resulting JSON is committed)
+KunPengStudio/data/game_chassis/_raw/

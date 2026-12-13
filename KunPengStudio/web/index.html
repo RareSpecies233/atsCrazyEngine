@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KunPeng Powertrain Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.6 13.2H11l-1 8.8 8.4-11.2H12l1-8.8Z"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">KUNPENG</div>
+        <div class="brand-sub">POWERTRAIN STUDIO</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item" data-view="overview">
+        <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6V11h-6v9Zm0-16v5h6V4h-6Z"/></svg>
+        <span>总览</span>
+      </button>
+      <button class="nav-item" data-view="engine">
+        <svg viewBox="0 0 24 24"><path d="M3 12h3l2-5 3 10 3-7 2 4h5"/></svg>
+        <span>引擎曲线</span>
+      </button>
+      <button class="nav-item" data-view="transmission">
+        <svg viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M5 8h14M5 16h14"/></svg>
+        <span>变速箱</span>
+      </button>
+      <button class="nav-item" data-view="simulator">
+        <svg viewBox="0 0 24 24"><path d="M4 18 9 7l4 7 3-4 4 8H4Z"/></svg>
+        <span>联动模拟</span>
+      </button>
+      <button class="nav-item" data-view="sound">
+        <svg viewBox="0 0 24 24"><path d="M4 9v6h3l4 4V5L7 9H4Zm11 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
+        <span>声音工作室</span>
+      </button>
+      <button class="nav-item" data-view="chassis">
+        <svg viewBox="0 0 24 24"><path d="M4 15h16M6 15v3M18 15v3M8 9h8l2 6H6l2-6Z"/></svg>
+        <span>底盘 / 6x6</span>
+      </button>
+      <button class="nav-item" data-view="export">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+        <span>导出中心</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="mini-card" id="audioChip">
+        <div class="mini-label">音频引擎</div>
+        <div class="mini-value" id="audioChipValue">检测中…</div>
+      </div>
+      <div class="version" id="versionText">v2.0.0</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <label class="select-wrap">
+          <span class="select-label">源 MOD</span>
+          <select id="sourceSelect"></select>
+        </label>
+        <button class="btn ghost sm" id="btnScan" title="重新扫描创意工坊与本地 mod">重新扫描</button>
+      </div>
+      <div class="topbar-right">
+        <div class="project-pill" id="projectPill" title="点击打开项目库">
+          <span class="dot" id="dirtyDot"></span>
+          <span id="projectName">未命名项目</span>
+          <span class="muted" id="saveState"></span>
+        </div>
+        <button class="btn ghost sm" id="btnProjects">项目</button>
+        <button class="btn primary sm" id="btnSave">保存</button>
+      </div>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    <footer class="statusbar">
+      <span id="statusLeft">就绪</span>
+      <span class="sep"></span>
+      <span id="statusRight"></span>
+    </footer>
+  </div>
+</div>
+
+<div id="toasts" class="toasts"></div>
+<div id="modalRoot"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

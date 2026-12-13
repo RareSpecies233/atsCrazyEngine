@@ -1,0 +1,162 @@
+# KunPeng Powertrain Studio
+
+**鲲鹏动力总成工作室** —— 为 American Truck Simulator 的电动/柴油动力总成提供可视化调校、声音试听、6x6 底盘生成与安全增量导出的现代化工作台。
+
+它读取你已安装的源 mod（默认自动识别 KunPengEngineSeries），只导出**额外的追加 `.scs`**，原 mod 与存档不被修改。
+
+![studio](https://img.shields.io/badge/Python-3.10%2B-3776AB) ![web](https://img.shields.io/badge/Web-zero--build-f5b642)
+
+## 功能
+
+| 工作台 | 能做什么 |
+|---|---|
+| 总览 | 源 mod、当前动力总成、性能预估、快捷入口 |
+| 引擎曲线 | 目标马力生成 EV 曲线、拖动曲线点、双轴扭矩/功率图、参数编辑、撤销/重做 |
+| 变速箱 | 档位速比编辑、按目标极速生成等比阶梯、每档车速表 |
+| 联动模拟 | 车速–转速、轮上驱动力、加速度、0–100、极速、爬坡；拖动转速游标看各档车速 |
+| 声音工作室 | 解析 `.sui → .soundref → bank#event`，通道重映射、自定义 `.bank/.guids` 导入、**本机实时试听** |
+| 底盘 / 6x6 | 为每台车克隆原厂三轴底盘，生成 6x6 全驱（或 6x4 / 8x6）新配件 |
+| 导出中心 | 覆盖 / 新增两种模式、逐行 diff 预览、导出后回读自检、一键复制到 mod 目录 |
+| 项目库 | 单文件 `.kpstudio` 存档、自动保存、最近项目、另存为 |
+
+## 快速开始
+
+1. 需要 **Python 3.10+**（Windows）。无需安装任何第三方 Python 包。
+2. 双击 **`启动工作室.bat`**，或执行：
+
+```bat
+python run.py
+```
+
+3. 浏览器自动打开 `http://127.0.0.1:8765/`。
+4. 顶部选择 **鲲鹏卡车引擎 KunPengEngineSeries**（会自动选中），点“打开”。
+5. 点“一键推荐调校” → 到“联动模拟”看结果 → “导出中心”生成 `.scs`。
+
+关闭黑窗口即退出。
+
+## 声音试听
+
+声音链路在 ATS 里是三段式：
+
+```
+engine.sii  →  @include "sound1.sui"
+            →  sounds[]: "engine|/def/.../asound/etest/og_motor.soundref"
+            →  source="/sound/bluebus/og.bank#motor/og/motor"
+```
+
+工作室会解析这整条链，并允许把任意通道映射到源 mod 里的其它事件，或你导入的自定义 bank。
+
+试听使用游戏自带的 `fmodstudio.dll`（2.3.11）+ 随包附带的 `data/audio/master/master.bank`（13 KB 总线定义），按事件 GUID 加载并设置 `rpm` / `load` 参数。**声音从本机扬声器输出，Web 只负责控制参数**；不重新分发 FMOD SDK。
+
+限制（无法绕过）：
+
+- def 里只有 `source` 和 `position_offset`，**没有音量/音高字段**；
+- **变速箱没有独立音效定义**，换挡声在 engine / interior bank 内部；
+- 自定义声音需要与 ATS 同版本的 FMOD Studio bank，且事件路径必须存在于 `.guids`；
+- 工具内不能“渲染/下载”音频，试听是实时播放。
+
+## 6x6 底盘
+
+ATS 的 `accessory_chassis_data` 用 `powered_axle[]` 标记每根轴是否驱动：
+
+```sii
+powered_axle[]: false   # 前转向轴
+powered_axle[]: true    # 后一轴
+powered_axle[]: true    # 后二轴
+```
+
+`6x6` 生成器克隆该车原厂 6x4 三轴底盘，把三根轴全部设为 `true`，并改名/改 `info[]`，保留模型、碰撞、阴影、`defaults[]` 与 `@include "sound.sui"`。因此：
+
+- 外观与 6x4 相同（本来就是三轴六轮），但六轮全驱；
+- 不需要改 PMD/PMG 模型；
+- 前轴驱动在官方 def 中没有先例，**需要进游戏实测一次**；若表现异常，把模式切回“6x4 双后驱”。
+
+底盘模板来自 `data/chassis_catalog.json`，是从本机游戏 DLC 里提取的 19 台车的 6x4/8x6 原始 def 文本。重建方式见下文。
+
+## 项目文件
+
+`.kpstudio` 是一个 zip：
+
+```
+my-project.kpstudio
+├─ project.json     # 源 mod 指纹、引擎/变速箱改动、声音映射、6x6、导出设置、UI 状态
+└─ assets/
+   └─ bank/*.bank   # 导入的自定义声音资产
+```
+
+- 保存到 `projects/`，界面里的“项目”按钮可以载入/删除/另存为；
+- 修改后 3.5 秒自动保存到 `projects/_autosave.kpstudio`；
+- 打开时校验源 mod 指纹；源 mod 更新/移动会给出警告。
+
+## 导出
+
+两种模式：
+
+- **覆盖参数（override）**：沿用原配件名，只替换数值。需要本 mod 在游戏 Mod 管理器里**优先级高于**源 mod。
+- **新增配件（additive）**：新路径的 `...tune` 引擎/变速箱，不覆盖任何文件，与加载顺序无关。
+
+导出后自动回读 `.scs` 做自检：数值、`defaults[]` 引用、`transmission_names` 链接、6x6 驱动轴数量、模型路径、括号平衡等。
+
+## 目录结构
+
+```
+KunPengStudio/
+├─ run.py                     # 入口（界面 / sources / selftest）
+├─ 启动工作室.bat
+├─ kpstudio/
+│  ├─ server.py               # 本地 HTTP API + 静态文件
+│  ├─ source.py               # mod 发现 / 文件夹 / .scs / .zip / 指纹
+│  ├─ sii.py                  # 字节保真 SII 解析与原地修改
+│  ├─ powertrain.py           # 引擎 / 变速箱 / 车辆模型
+│  ├─ model.py                # 物理与联动模拟
+│  ├─ presets.py              # EV 曲线与推荐调校
+│  ├─ sound.py                # .sui / .soundref / guids 解析
+│  ├─ fmod_ext.py             # 游戏 FMOD 运行时的 ctypes 桥
+│  ├─ catalog.py              # 内置底盘目录与 6x6 生成
+│  ├─ export.py               # 追加 mod 生成 + 自检
+│  ├─ project.py              # .kpstudio 存档
+│  └─ selftest.py
+├─ data/
+│  ├─ audio/master/           # 随包 master.bank（13 KB）
+│  └─ chassis_catalog.json    # 19 台车的底盘模板
+├─ web/                       # 零构建前端（ES 模块 + 手写 SVG 图表）
+├─ projects/                  # 项目存档（运行时生成）
+├─ output/                    # 导出的 .scs
+└─ tests/
+```
+
+## 自检与测试
+
+```bat
+python -m kpstudio.selftest     # 端到端：解析、模拟、项目、6x6、声音、两种导出
+python -m unittest discover tests -v
+```
+
+当前自检覆盖：341 个 SII 文件逐字节往返、推荐调校极速/加速、项目保存载入、19 台车 6x6 生成、5 个声音通道解析、覆盖 80/80 + 新增 80/80 导出校验。
+
+## 重建底盘目录
+
+`data/chassis_catalog.json` 已经内置；游戏大版本更新后如需重建：
+
+1. 用 SCS 官方 `scs_packer.exe` 或社区 Extractor 解出各 DLC 的 `def/vehicle/truck`；
+2. 执行：
+
+```bat
+python -m kpstudio.catalog build --raw <解包根目录>
+```
+
+目录只保存每台车 6x4 / 8x6 的原始 def 文本（约 50 KB）。
+
+## 已知限制
+
+- 只支持 Windows（`fmodstudio.dll` / `ctypes.WinDLL`）；
+- 试听需要本机安装 ATS；没有安装时声音页会提示不可用，其余功能不受影响；
+- 6x6 前轴驱动需要游戏内实测；
+- 覆盖模式必须遵守游戏 Mod 管理器优先级，否则不会生效；
+- 不支持 HashFS v2 的 `.scs` 作为**源**（会标记为不可读）；源 mod 请用解包文件夹或 zip。
+
+## 致谢
+
+- 原 `KunPengEVTune` 的 SII 解析、物理与导出思路；
+- [SCS Modding Wiki: Game Archive Packer](https://modding.scssoft.com/wiki/Documentation/Tools/Game_Archive_Packer)（HashFS v2）；
+- [sk-zk/Extractor](https://github.com/sk-zk/Extractor)（仅开发期用于提取底盘定义，不随工具分发）。
