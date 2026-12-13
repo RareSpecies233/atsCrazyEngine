@@ -10,7 +10,7 @@ export const state = {
   catalog: null,
   project: null,
   defaults: {},
-  view: 'overview',
+  view: 'tune',
   engineKey: null,
   transKey: null,
   sim: null,
@@ -119,7 +119,7 @@ export function newProject(model) {
       description: '',
       install: false,
     },
-    ui: { view: 'overview', engine: null, transmission: null },
+    ui: { view: 'tune', engine: null, transmission: null },
   };
   return proj;
 }
@@ -138,7 +138,8 @@ export function adoptProject(proj, { keepHistory = false } = {}) {
   state.transKey = (proj.ui?.transmission && transModel(proj.ui.transmission)?.key)
     || engineModel(preferred)?.paired_transmission
     || (state.model?.transmissions || [])[0]?.key || null;
-  state.view = proj.ui?.view || 'overview';
+  state.view = proj.ui?.view || 'tune';
+  if (['overview', 'engine', 'transmission', 'simulator'].includes(state.view)) state.view = 'tune';
   emit();
   recomputeSim();
 }

@@ -97,6 +97,8 @@ export function icon(name) {
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     bolt: '<path d="M13 2 4.6 13.2H11l-1 8.8 8.4-11.2H12l1-8.8Z"/>',
     car: '<path d="M4 16h16M6 16v3M18 16v3M5 12h14l-1-5H6l-1 5Z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>',
   };
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths[name] || ''}</svg>`;
 }

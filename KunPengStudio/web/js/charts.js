@@ -1,7 +1,9 @@
-const COLORS = ['#f5b642', '#43d9ff', '#57e39a', '#a78bfa', '#ff8f6b', '#f472b6', '#9ca3af', '#facc15'];
-const MUTED = '#66758a';
-const GRID = 'rgba(255,255,255,.055)';
-const LINE = 'rgba(255,255,255,.14)';
+const COLORS = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'];
+const TORQUE = 'var(--c2)';
+const POWER = 'var(--c1)';
+const MUTED = 'var(--chart-text)';
+const GRID = 'var(--chart-grid)';
+const LINE = 'var(--chart-axis)';
 
 let uid = 0;
 
@@ -99,13 +101,13 @@ export function lineChart(o) {
   for (const r of (o.refLines || [])) {
     if (r.x != null) {
       const px = s.x(r.x);
-      body += `<line x1="${px.toFixed(1)}" y1="${pad.t}" x2="${px.toFixed(1)}" y2="${h - pad.b}" stroke="${r.color || 'rgba(255,107,107,.55)'}" stroke-dasharray="4 4" stroke-width="1"/>`;
-      if (r.label) body += `<text x="${(px + 4).toFixed(1)}" y="${pad.t + 10}" fill="${r.color || '#ff8f8f'}" font-size="9.5" font-family="var(--mono)">${esc(r.label)}</text>`;
+      body += `<line x1="${px.toFixed(1)}" y1="${pad.t}" x2="${px.toFixed(1)}" y2="${h - pad.b}" stroke="${r.color || 'var(--red)'}" stroke-dasharray="4 4" stroke-width="1" stroke-opacity=".55"/>`;
+      if (r.label) body += `<text x="${(px + 4).toFixed(1)}" y="${pad.t + 10}" fill="${r.color || 'var(--red)'}" font-size="9.5" font-family="var(--mono)">${esc(r.label)}</text>`;
     }
     if (r.y != null) {
       const py = s.y(r.y);
-      body += `<line x1="${pad.l}" y1="${py.toFixed(1)}" x2="${w - pad.r}" y2="${py.toFixed(1)}" stroke="${r.color || 'rgba(255,107,107,.45)'}" stroke-dasharray="4 4" stroke-width="1"/>`;
-      if (r.label) body += `<text x="${w - pad.r - 4}" y="${(py - 4).toFixed(1)}" fill="${r.color || '#ff8f8f'}" font-size="9.5" text-anchor="end" font-family="var(--mono)">${esc(r.label)}</text>`;
+      body += `<line x1="${pad.l}" y1="${py.toFixed(1)}" x2="${w - pad.r}" y2="${py.toFixed(1)}" stroke="${r.color || 'var(--red)'}" stroke-dasharray="4 4" stroke-width="1" stroke-opacity=".5"/>`;
+      if (r.label) body += `<text x="${w - pad.r - 4}" y="${(py - 4).toFixed(1)}" fill="${r.color || 'var(--red)'}" font-size="9.5" text-anchor="end" font-family="var(--mono)">${esc(r.label)}</text>`;
     }
   }
 
@@ -124,11 +126,11 @@ export function lineChart(o) {
   // cursor
   if (o.cursor && Number.isFinite(o.cursor.x)) {
     const px = s.x(o.cursor.x);
-    body += `<line x1="${px.toFixed(1)}" y1="${pad.t}" x2="${px.toFixed(1)}" y2="${h - pad.b}" stroke="${o.cursor.color || '#43d9ff'}" stroke-width="1.2" opacity=".85"/>`;
+    body += `<line x1="${px.toFixed(1)}" y1="${pad.t}" x2="${px.toFixed(1)}" y2="${h - pad.b}" stroke="${o.cursor.color || 'var(--accent)'}" stroke-width="1.2" opacity=".85"/>`;
     if (o.cursor.label) {
       const lx = Math.min(Math.max(px, pad.l + 34), w - pad.r - 34);
-      body += `<rect x="${(lx - 30).toFixed(1)}" y="${pad.t - 2}" width="60" height="15" rx="4" fill="rgba(6,10,14,.9)" stroke="${o.cursor.color || '#43d9ff'}" stroke-opacity=".4"/>`;
-      body += `<text x="${lx.toFixed(1)}" y="${pad.t + 9}" fill="${o.cursor.color || '#43d9ff'}" font-size="9" text-anchor="middle" font-family="var(--mono)">${esc(o.cursor.label)}</text>`;
+      body += `<rect x="${(lx - 30).toFixed(1)}" y="${pad.t - 2}" width="60" height="15" rx="4" fill="var(--surface)" stroke="${o.cursor.color || 'var(--accent)'}" stroke-opacity=".4"/>`;
+      body += `<text x="${lx.toFixed(1)}" y="${pad.t + 9}" fill="${o.cursor.color || 'var(--accent)'}" font-size="9" text-anchor="middle" font-family="var(--mono)">${esc(o.cursor.label)}</text>`;
     }
   }
 
@@ -140,7 +142,7 @@ export function lineChart(o) {
   return `<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img">${body}${xLabel}${yLabel}${y2Label}</svg>`;
 }
 
-export function engineChart(engine, cursorRpm) {
+export function engineChart(engine, cursorRpm, opts = {}) {
   const limit = Math.max(1, engine.rpm_limit || 1);
   const peak = Math.max(1, engine.torque || 1);
   const curve = (engine.torque_curve || []).slice().sort((a, b) => a[0] - b[0]);
@@ -151,18 +153,18 @@ export function engineChart(engine, cursorRpm) {
   });
   const maxT = Math.max(1, ...torquePts.map((p) => p[1]));
   const maxHp = Math.max(1, ...hpPts.map((p) => p[1]));
-  const pad = { l: 52, r: 52, t: 18, b: 34 };
-  const w = 720, h = 320;
+  const pad = opts.pad || { l: 46, r: 46, t: 16, b: 30 };
+  const w = opts.w || 720, h = opts.h || 320;
   const s = makeScales(w, h, pad, [0, limit], [0, maxT * 1.12], [0, maxHp * 1.12]);
   let overlays = '';
   curve.forEach(([r], i) => {
     const px = s.x(r);
     const py = s.y(peak * (curve[i][1] ?? 1));
-    overlays += `<circle class="curve-pt" data-i="${i}" data-rpm="${r}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="#0b1118" stroke="${COLORS[0]}" stroke-width="2" style="cursor:ns-resize"/>`;
+    overlays += `<circle class="curve-pt" data-i="${i}" data-rpm="${r}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="var(--surface)" stroke="${TORQUE}" stroke-width="2" style="cursor:ns-resize"/>`;
   });
   if (cursorRpm && cursorRpm <= limit) {
     const px = s.x(cursorRpm);
-    overlays += `<line x1="${px.toFixed(1)}" y1="${pad.t}" x2="${px.toFixed(1)}" y2="${h - pad.b}" stroke="#43d9ff" stroke-width="1" opacity=".5" stroke-dasharray="3 4"/>`;
+    overlays += `<line x1="${px.toFixed(1)}" y1="${pad.t}" x2="${px.toFixed(1)}" y2="${h - pad.b}" stroke="var(--accent)" stroke-width="1" opacity=".5" stroke-dasharray="3 4"/>`;
   }
   return lineChart({
     w, h, pad,
@@ -172,22 +174,22 @@ export function engineChart(engine, cursorRpm) {
     xLabel: 'rpm',
     yLabel: '扭矩 Nm',
     y2Label: '功率 hp',
-    xTicks: ticks(0, limit, 8),
+    xTicks: ticks(0, limit, opts.xTickCount || 8),
     yTicks: ticks(0, maxT * 1.12, 5),
     y2Ticks: ticks(0, maxHp * 1.12, 5),
     refLines: [
-      { x: engine.flat_torque_rpm || 0, color: 'rgba(245,182,66,.35)', label: '平台' },
-      { x: limit, color: 'rgba(255,107,107,.5)', label: '断油' },
+      { x: engine.flat_torque_rpm || 0, color: 'var(--c2)', label: '平台' },
+      { x: limit, color: 'var(--red)', label: '断油' },
     ],
     series: [
-      { points: torquePts, color: COLORS[0], width: 2.4, area: true, fillIds: true },
-      { points: hpPts, color: COLORS[1], width: 1.8, dash: '5 4', axis: 'right' },
+      { points: torquePts, color: TORQUE, width: 2.2, area: true, fillIds: true },
+      { points: hpPts, color: POWER, width: 1.6, dash: '5 4', axis: 'right' },
     ],
     overlays,
   });
 }
 
-export function gearSpeedChart(sim, cursorRpm) {
+export function gearSpeedChart(sim, cursorRpm, opts = {}) {
   if (!sim?.ok) return '';
   const { gear_lines } = sim.coupled;
   const limit = sim.engine.rpm_limit || 9000;
@@ -196,21 +198,21 @@ export function gearSpeedChart(sim, cursorRpm) {
     points: g.points, color: color(i), width: 1.9,
   }));
   return lineChart({
-    w: 700, h: 300,
-    pad: { l: 52, r: 18, t: 16, b: 34 },
+    w: opts.w || 700, h: opts.h || 300,
+    pad: opts.pad || { l: 46, r: 16, t: 14, b: 30 },
     xDomain: [0, maxSpeed * 1.03],
     yDomain: [0, limit * 1.05],
     xLabel: '车速 km/h',
     yLabel: '转速 rpm',
-    xTicks: ticks(0, maxSpeed * 1.03, 7),
-    yTicks: ticks(0, limit * 1.05, 5),
-    refLines: [{ y: sim.coupled.shift_rpm, color: 'rgba(255,107,107,.35)', label: '升档' }],
+    xTicks: ticks(0, maxSpeed * 1.03, opts.xTickCount || 7),
+    yTicks: ticks(0, limit * 1.05, opts.yTickCount || 5),
+    refLines: [{ y: sim.coupled.shift_rpm, color: 'var(--red)', label: '升档' }],
     cursor: cursorRpm ? { x: null, label: '' } : null,
     series,
   });
 }
 
-export function forceChart(sim) {
+export function forceChart(sim, opts = {}) {
   if (!sim?.ok) return '';
   const { force_lines, drag_line, traction_limit_n } = sim.coupled;
   const maxSpeed = Math.max(10, ...force_lines.map((g) => g.points.at(-1)?.[0] || 0));
@@ -218,37 +220,37 @@ export function forceChart(sim) {
   const series = force_lines.map((g, i) => ({
     points: g.points.map((p) => [p[0], p[1]]), color: color(i), width: 1.7,
   }));
-  series.push({ points: drag_line, color: '#ff6b6b', width: 2, dash: '6 4' });
+  series.push({ points: drag_line, color: 'var(--red)', width: 2, dash: '6 4' });
   return lineChart({
-    w: 700, h: 300,
-    pad: { l: 58, r: 18, t: 16, b: 34 },
+    w: opts.w || 700, h: opts.h || 300,
+    pad: opts.pad || { l: 48, r: 16, t: 14, b: 30 },
     xDomain: [0, maxSpeed * 1.03],
     yDomain: [0, maxForce * 1.08],
     xLabel: '车速 km/h',
     yLabel: '轮上驱动力 N',
-    xTicks: ticks(0, maxSpeed * 1.03, 7),
-    yTicks: ticks(0, maxForce * 1.08, 5),
+    xTicks: ticks(0, maxSpeed * 1.03, opts.xTickCount || 7),
+    yTicks: ticks(0, maxForce * 1.08, opts.yTickCount || 4),
     yFormat: (v) => (v >= 1000 ? (v / 1000).toFixed(0) + 'k' : String(Math.round(v))),
-    refLines: [{ y: traction_limit_n, color: 'rgba(87,227,154,.45)', label: '抓地极限' }],
+    refLines: [{ y: traction_limit_n, color: 'var(--green)', label: '抓地极限' }],
     series,
   });
 }
 
-export function accelChart(sim) {
+export function accelChart(sim, opts = {}) {
   if (!sim?.ok) return '';
   const pts = (sim.coupled.accel_points || []).map((p) => [p[0], p[1]]);
   if (!pts.length) return '';
   const maxSpeed = Math.max(10, ...pts.map((p) => p[0]));
   const maxA = Math.max(0.5, ...pts.map((p) => p[1]));
   return lineChart({
-    w: 700, h: 240,
-    pad: { l: 50, r: 18, t: 14, b: 32 },
+    w: opts.w || 700, h: opts.h || 240,
+    pad: opts.pad || { l: 44, r: 16, t: 12, b: 28 },
     xDomain: [0, maxSpeed * 1.03],
     yDomain: [0, maxA * 1.15],
     xLabel: '车速 km/h',
     yLabel: '加速度 m/s²',
-    xTicks: ticks(0, maxSpeed * 1.03, 7),
-    yTicks: ticks(0, maxA * 1.15, 4),
+    xTicks: ticks(0, maxSpeed * 1.03, opts.xTickCount || 6),
+    yTicks: ticks(0, maxA * 1.15, opts.yTickCount || 3),
     series: [{ points: pts, color: COLORS[2], width: 2, area: true, fillIds: true }],
   });
 }
@@ -262,15 +264,15 @@ export function axleDiagram(powered, labels) {
     const x = 45 + spread * i;
     const driven = !!powered[i];
     axles.push(`
-      <line x1="${x}" y1="30" x2="${x}" y2="80" stroke="${driven ? '#f5b642' : '#334255'}" stroke-width="3"/>
-      <circle cx="${x}" cy="88" r="13" fill="${driven ? 'rgba(245,182,66,.14)' : '#0d141c'}" stroke="${driven ? '#f5b642' : '#44566a'}" stroke-width="2"/>
-      <circle cx="${x}" cy="88" r="5" fill="${driven ? '#f5b642' : '#44566a'}"/>
-      <text x="${x}" y="76" fill="${driven ? '#f5b642' : '#66758a'}" font-size="9" text-anchor="middle" font-family="var(--mono)">${labels?.[i] ?? (i === 0 ? '转向' : '驱动')}</text>
-      ${driven ? `<path d="M${x} 104 l-4 -6 h8 Z" fill="#f5b642"/>` : ''}
+      <line x1="${x}" y1="30" x2="${x}" y2="80" stroke="${driven ? 'var(--c2)' : 'var(--chart-axis)'}" stroke-width="3"/>
+      <circle cx="${x}" cy="88" r="13" fill="${driven ? 'var(--accent-soft)' : 'var(--surface)'}" stroke="${driven ? 'var(--c2)' : 'var(--chart-axis)'}" stroke-width="2"/>
+      <circle cx="${x}" cy="88" r="5" fill="${driven ? 'var(--c2)' : 'var(--dim)'}"/>
+      <text x="${x}" y="76" fill="${driven ? 'var(--c2)' : 'var(--chart-text)'}" font-size="9" text-anchor="middle" font-family="var(--mono)">${labels?.[i] ?? (i === 0 ? '转向' : '驱动')}</text>
+      ${driven ? `<path d="M${x} 104 l-4 -6 h8 Z" fill="var(--c2)"/>` : ''}
     `);
   }
   return `<svg viewBox="0 0 ${w} ${h}" class="chart" style="max-height:118px">
-    <rect x="20" y="24" width="${w - 40}" height="6" rx="3" fill="#1a2532"/>
+    <rect x="20" y="24" width="${w - 40}" height="6" rx="3" fill="var(--border)"/>
     ${axles.join('')}
   </svg>`;
 }

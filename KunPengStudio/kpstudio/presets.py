@@ -40,7 +40,9 @@ def recommended(mm: ModModel, target_hp: float = 4000.0, target_top_kmh: float =
                 driving_gears: int = 3, ratio_step: float = 1.45,
                 crawl_factor: float = 1.9,
                 wheel_circumference: float = M.DEFAULT_WHEEL_CIRCUMFERENCE,
-                engine_keys: list[str] | None = None) -> dict:
+                engine_keys: list[str] | None = None,
+                reverse_top_kmh: float = 12.0, reverse_gears: int = 1,
+                reverse_step: float = 1.5) -> dict:
     """Return ``{'engines': {...}, 'transmissions': {...}}`` tune specs."""
     engine_keys = engine_keys or highest_power_ev_engines(mm)
     if not engine_keys:
@@ -92,9 +94,23 @@ def recommended(mm: ModModel, target_hp: float = 4000.0, target_top_kmh: float =
         d = var.sample.data['differential_ratio']
         g_top = M.top_ratio_for_speed(target_top_kmh, rpm_limit, d_ref, wheel_circumference)
         drive = M.ladder_from_top(g_top, driving_gears, ratio_step)
+        # Reverse ladder: a numerically larger |ratio| means a slower reverse.
+        # This keeps a 4000 hp powertrain from reversing like a missile.
+        if reverse_gears and reverse_gears > 0 and reverse_top_kmh > 0:
+            eng_limit = rpm_limit
+            for _k, e in engines.items():
+                if e.get('paired_transmission') == tk and e.get('rpm_limit'):
+                    eng_limit = float(e['rpm_limit'])
+                    break
+            rev_base = eng_limit * wheel_circumference * 60.0 / (
+                1000.0 * max(1.0, float(reverse_top_kmh)) * d)
+            rev = [-round(rev_base * (reverse_step ** (reverse_gears - 1 - i)), 3)
+                   for i in range(int(reverse_gears))]
+        else:
+            rev = var.sample.data['ratios_reverse']
         transmissions[tk] = {
             'ratios_forward': [round(drive[0] * crawl_factor, 3)] + drive,
-            'ratios_reverse': var.sample.data['ratios_reverse'],
+            'ratios_reverse': rev,
             'differential_ratio': d,
             'crawls': 1,
             'names': names,

@@ -76,6 +76,11 @@ def main() -> int:
     check(315 <= perf['top_speed_gearing_kmh'] <= 325, f"齿比极速 {perf['top_speed_gearing_kmh']} km/h")
     check(perf['zero_to_100_s'] is not None and perf['zero_to_100_s'] < 10,
           f"0–100 {perf['zero_to_100_s']} s")
+    rev = (tspec.get('ratios_reverse') or [])
+    if rev:
+        rev_top = (spec['rpm_limit'] / (abs(rev[0]) * tspec['differential_ratio'])
+                   * M.DEFAULT_WHEEL_CIRCUMFERENCE * 60 / 1000)
+        check(8 <= rev_top <= 20, f'倒挡极速 {rev_top:.1f} km/h（目标 8–20）')
 
     print('\n[4] 项目保存 / 载入')
     p = P.new_project(src, mm, '_selftest')

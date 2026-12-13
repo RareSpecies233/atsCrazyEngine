@@ -10,10 +10,7 @@
 
 | 工作台 | 能做什么 |
 |---|---|
-| 总览 | 源 mod、当前动力总成、性能预估、快捷入口 |
-| 引擎曲线 | 目标马力生成 EV 曲线、拖动曲线点、双轴扭矩/功率图、参数编辑、撤销/重做 |
-| 变速箱 | 档位速比编辑、按目标极速生成等比阶梯、每档车速表 |
-| 联动模拟 | 车速–转速、轮上驱动力、加速度、0–100、极速、爬坡；拖动转速游标看各档车速 |
+| 调校台 | 三栏 IDE 式工作台：引擎、变速箱/倒挡、联动模拟同屏；侧栏可折叠、浅色/深色主题切换 |
 | 声音工作室 | 解析 `.sui → .soundref → bank#event`，通道重映射、自定义 `.bank/.guids` 导入、**本机实时试听** |
 | 底盘 / 6x6 | 为每台车克隆原厂三轴底盘，生成 6x6 全驱（或 6x4 / 8x6）新配件 |
 | 导出中心 | 覆盖 / 新增两种模式、逐行 diff 预览、导出后回读自检、一键复制到 mod 目录 |
@@ -22,10 +19,10 @@
 ## 快速开始
 
 1. 需要 **Python 3.10+**（Windows）。无需安装任何第三方 Python 包。
-2. 双击 **`启动工作室.bat`**，或执行：
+2. 右键 **`start.ps1`** → “使用 PowerShell 运行”，或执行：
 
 ```bat
-python run.py
+powershell -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
 3. 浏览器自动打开 `http://127.0.0.1:8765/`。
@@ -47,6 +44,8 @@ engine.sii  →  @include "sound1.sui"
 工作室会解析这整条链，并允许把任意通道映射到源 mod 里的其它事件，或你导入的自定义 bank。
 
 试听使用游戏自带的 `fmodstudio.dll`（2.3.11）+ 随包附带的 `data/audio/master/master.bank`（13 KB 总线定义），按事件 GUID 加载并设置 `rpm` / `load` 参数。**声音从本机扬声器输出，Web 只负责控制参数**；不重新分发 FMOD SDK。
+
+引擎事件还有一个 `play` 参数（默认 0），工具会自动设为 1，因此引擎声会持续循环，不会播一下就停在 sustain 点。
 
 限制（无法绕过）：
 
@@ -72,6 +71,14 @@ powered_axle[]: true    # 后二轴
 - 前轴驱动在官方 def 中没有先例，**需要进游戏实测一次**；若表现异常，把模式切回“6x4 双后驱”。
 
 底盘模板来自 `data/chassis_catalog.json`，是从本机游戏 DLC 里提取的 19 台车的 6x4/8x6 原始 def 文本。重建方式见下文。
+
+## 倒挡与全参数调校
+
+- 倒挡不再是逗号分隔的文本框，而是独立表格：每个倒挡的速比、1000 rpm 车速、断油车速都可编辑/增删。
+- “按目标倒车极速生成”会用 `|速比| = 断油转速 × 轮周长 × 60 ÷ (1000 × 目标车速 × 主减速比)` 反算，默认目标 **12 km/h**；4000 hp 下建议控制在 8–15 km/h，超过 20 km/h 会显示红色警告。
+- 引擎“更多参数”里可改 `type`、`engine_aspiration`、`price`、`unlock`、`icon`、`volume`、`resistance_torque`、`consumption_coef`、`adblue_consumption`、`engine_brake`、`engine_brake_positions`、`info[]` 和任意额外属性。
+- 变速箱“更多参数”里可改 `price`、`unlock`、`icon`、`stall_torque_ratio`、`retarder` 和任意额外属性。
+- 顶栏右侧按钮切换浅色/深色主题，选择会保存在浏览器里。
 
 ## 项目文件
 
@@ -102,7 +109,7 @@ my-project.kpstudio
 ```
 KunPengStudio/
 ├─ run.py                     # 入口（界面 / sources / selftest）
-├─ 启动工作室.bat
+├─ start.ps1
 ├─ kpstudio/
 │  ├─ server.py               # 本地 HTTP API + 静态文件
 │  ├─ source.py               # mod 发现 / 文件夹 / .scs / .zip / 指纹

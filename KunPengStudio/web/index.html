@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KunPeng Powertrain Studio</title>
+<meta name="theme-color" content="#f5f6f8">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('kp-theme');
+      var dark = saved ? saved === 'dark'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,27 +27,18 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.6 13.2H11l-1 8.8 8.4-11.2H12l1-8.8Z"/></svg>
       </div>
       <div class="brand-text">
-        <div class="brand-name">KUNPENG</div>
-        <div class="brand-sub">POWERTRAIN STUDIO</div>
+        <div class="brand-name">KunPeng</div>
+        <div class="brand-sub">Powertrain Studio</div>
       </div>
+      <button id="btnSidebar" title="折叠侧栏" aria-label="折叠侧栏">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9 5v14M15 9l-2 3 2 3"/></svg>
+      </button>
     </div>
 
     <nav class="nav" id="nav">
-      <button class="nav-item" data-view="overview">
-        <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6V11h-6v9Zm0-16v5h6V4h-6Z"/></svg>
-        <span>总览</span>
-      </button>
-      <button class="nav-item" data-view="engine">
-        <svg viewBox="0 0 24 24"><path d="M3 12h3l2-5 3 10 3-7 2 4h5"/></svg>
-        <span>引擎曲线</span>
-      </button>
-      <button class="nav-item" data-view="transmission">
-        <svg viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M5 8h14M5 16h14"/></svg>
-        <span>变速箱</span>
-      </button>
-      <button class="nav-item" data-view="simulator">
-        <svg viewBox="0 0 24 24"><path d="M4 18 9 7l4 7 3-4 4 8H4Z"/></svg>
-        <span>联动模拟</span>
+      <button class="nav-item" data-view="tune">
+        <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6"/></svg>
+        <span>调校台</span>
       </button>
       <button class="nav-item" data-view="sound">
         <svg viewBox="0 0 24 24"><path d="M4 9v6h3l4 4V5L7 9H4Zm11 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
@@ -74,6 +78,7 @@
           <span id="projectName">未命名项目</span>
           <span class="muted" id="saveState"></span>
         </div>
+        <button class="btn ghost icon" id="btnTheme" title="切换深色模式" aria-label="切换深色模式"></button>
         <button class="btn ghost sm" id="btnProjects">项目</button>
         <button class="btn primary sm" id="btnSave">保存</button>
       </div>

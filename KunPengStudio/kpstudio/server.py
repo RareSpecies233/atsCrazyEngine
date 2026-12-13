@@ -178,6 +178,9 @@ class Handler(BaseHTTPRequestHandler):
                     driving_gears=int(body.get('driving_gears', 3)),
                     ratio_step=float(body.get('ratio_step', 1.45)),
                     crawl_factor=float(body.get('crawl_factor', 1.9)),
+                    reverse_top_kmh=float(body.get('reverse_top', 12)),
+                    reverse_gears=int(body.get('reverse_gears', 1)),
+                    reverse_step=float(body.get('reverse_step', 1.5)),
                     wheel_circumference=float(body.get('wheel_circumference',
                                                        M.DEFAULT_WHEEL_CIRCUMFERENCE)),
                 )

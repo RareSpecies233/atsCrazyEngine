@@ -78,6 +78,16 @@ class AudioBridge:
             os.path.join(paths.AUDIO_DIR, 'master', MASTER))
 
     def status(self) -> dict:
+        states = {}
+        if self._initialized and self._dll:
+            for h, item in list(self._instances.items()):
+                try:
+                    st = ctypes.c_int(0)
+                    self._dll.FMOD_Studio_EventInstance_GetPlaybackState(
+                        item['inst'], ctypes.byref(st))
+                    states[h] = st.value
+                except Exception:
+                    states[h] = -1
         return {
             'available': self.available(),
             'initialized': self._initialized,
@@ -85,6 +95,7 @@ class AudioBridge:
             'dll': paths.fmod_studio_dll(),
             'error': self._error,
             'handles': sorted(self._instances),
+            'states': states,
         }
 
     def _init(self) -> None:
@@ -114,6 +125,8 @@ class AudioBridge:
              [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_float, ctypes.c_int])
         _sig(dll.FMOD_Studio_EventInstance_SetVolume, [ctypes.c_void_p, ctypes.c_float])
         _sig(dll.FMOD_Studio_EventInstance_Start, [ctypes.c_void_p])
+        _sig(dll.FMOD_Studio_EventInstance_GetPlaybackState,
+             [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)])
         _sig(dll.FMOD_Studio_EventInstance_Stop, [ctypes.c_void_p, ctypes.c_int])
         _sig(dll.FMOD_Studio_EventInstance_Release, [ctypes.c_void_p])
         _sig(dll.FMOD_Studio_System_Release, [ctypes.c_void_p])
@@ -197,7 +210,11 @@ class AudioBridge:
                 raise AudioUnavailable(f'创建实例失败: {rc}')
             self._dll.FMOD_Studio_EventInstance_SetVolume(inst, float(volume))
             applied = {}
-            for name, value in (params or {}).items():
+            params = dict(params or {})
+            # Engine events are gated by a "play" parameter whose default is 0;
+            # without it the event stops at its first sustain point.
+            params.setdefault('play', 1.0)
+            for name, value in params.items():
                 rc = self._dll.FMOD_Studio_EventInstance_SetParameterByName(
                     inst, str(name).encode('utf-8'), float(value), 0)
                 if rc == 0:

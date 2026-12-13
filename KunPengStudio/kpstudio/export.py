@@ -38,7 +38,8 @@ def _engine_changes(spec: dict) -> dict:
     for key in ('rpm_range_low_gear', 'rpm_range_high_gear', 'rpm_range_power'):
         if spec.get(key):
             ch[key] = fmt_range(spec[key])
-    if (spec.get('torque') is not None and spec.get('torque_curve')
+    auto_info = spec.get('auto_info', True)
+    if (auto_info and spec.get('torque') is not None and spec.get('torque_curve')
             and spec.get('rpm_limit') is not None):
         curve = [(float(a), float(b)) for a, b in spec['torque_curve']]
         ch['info'] = [sii.quote(t) for t in M.build_info_lines(
@@ -47,6 +48,18 @@ def _engine_changes(spec: dict) -> dict:
         ch['info'] = [sii.quote(t) for t in spec['info']]
     if spec.get('name'):
         ch['name'] = sii.quote(spec['name'])
+    for key in ('type', 'engine_aspiration'):
+        if spec.get(key) is not None:
+            ch[key] = str(spec[key])
+    for key in ('price', 'unlock', 'engine_brake_positions'):
+        if spec.get(key) is not None:
+            ch[key] = fnum(spec[key], 0)
+    for key in ('volume', 'resistance_torque', 'consumption_coef',
+                'adblue_consumption', 'engine_brake'):
+        if spec.get(key) is not None:
+            ch[key] = fnum(spec[key], 3)
+    if spec.get('icon'):
+        ch['icon'] = sii.quote(spec['icon'])
     for k, v in (spec.get('extra') or {}).items():
         ch[k] = v
     return ch
@@ -64,6 +77,11 @@ def _trans_changes(spec: dict) -> dict:
         ch['crawls'] = str(int(spec['crawls']))
     if spec.get('stall_torque_ratio') is not None:
         ch['stall_torque_ratio'] = fnum(spec['stall_torque_ratio'], 3)
+    for key in ('price', 'unlock', 'retarder'):
+        if spec.get(key) is not None:
+            ch[key] = fnum(spec[key], 0)
+    if spec.get('icon'):
+        ch['icon'] = sii.quote(spec['icon'])
     if spec.get('name'):
         ch['name'] = sii.quote(spec['name'])
     for k, v in (spec.get('extra') or {}).items():

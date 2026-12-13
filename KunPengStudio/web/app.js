@@ -6,20 +6,52 @@ import {
 } from './js/store.js';
 import { toast, openModal, closeModal, esc, fmt, icon } from './js/ui.js';
 import { applyRecommended } from './js/flows.js';
-import * as overview from './js/views/overview.js';
-import * as engine from './js/views/engine.js';
-import * as transmission from './js/views/transmission.js';
-import * as simulator from './js/views/simulator.js';
+import * as tune from './js/views/tune.js';
 import * as sound from './js/views/sound.js';
 import * as chassis from './js/views/chassis.js';
 import * as exporter from './js/views/export.js';
 
-const views = { overview, engine, transmission, simulator, sound, chassis, export: exporter };
+const views = { tune, sound, chassis, export: exporter };
 const viewTitles = {
-  overview: '总览', engine: '引擎曲线', transmission: '变速箱', simulator: '联动模拟',
-  sound: '声音工作室', chassis: '底盘 / 6x6', export: '导出中心',
+  tune: '调校台', sound: '声音工作室', chassis: '底盘 / 6x6', export: '导出中心',
 };
 let rendering = false;
+
+// -------------------------------------------------------------------- theme
+const THEME_KEY = 'kp-theme';
+
+function currentTheme() {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+function updateThemeButton() {
+  const btn = document.getElementById('btnTheme');
+  if (!btn) return;
+  const dark = currentTheme() === 'dark';
+  btn.innerHTML = icon(dark ? 'sun' : 'moon');
+  btn.title = dark ? '切换到浅色模式' : '切换到深色模式';
+}
+
+function applyTheme(theme, persist = true) {
+  document.documentElement.dataset.theme = theme;
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* ignore */ }
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0d11' : '#f5f6f8');
+  updateThemeButton();
+  render();
+}
+
+// ----------------------------------------------------------------- sidebar
+const SIDEBAR_KEY = 'kp-sidebar';
+
+function applySidebar(collapsed, persist = true) {
+  document.querySelector('.app')?.classList.toggle('collapsed', !!collapsed);
+  if (persist) {
+    try { localStorage.setItem(SIDEBAR_KEY, collapsed ? '1' : '0'); } catch (e) { /* ignore */ }
+  }
+}
 
 window.__kpErrors = [];
 window.addEventListener('error', (e) => {
@@ -163,6 +195,17 @@ document.getElementById('btnSave').addEventListener('click', () => saveProject()
 document.getElementById('btnProjects').addEventListener('click', openProjects);
 document.getElementById('projectPill').addEventListener('click', openProjects);
 document.getElementById('btnScan').addEventListener('click', doScan);
+document.getElementById('btnTheme').addEventListener('click', () => {
+  applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+});
+document.getElementById('btnSidebar').addEventListener('click', () => {
+  const app = document.querySelector('.app');
+  applySidebar(!app.classList.contains('collapsed'));
+});
+try {
+  if (localStorage.getItem(SIDEBAR_KEY) === '1') applySidebar(true, false);
+} catch (e) { /* ignore */ }
+updateThemeButton();
 
 async function doScan() {
   try {
