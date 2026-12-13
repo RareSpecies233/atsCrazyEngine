@@ -75,7 +75,7 @@ a = (轮上驱动力 − 行驶阻力) ÷ 质量
 | 字段 | 作用 | 建议 |
 |---|---|---|
 | type | `electric` / `diesel` | 影响仪表、声音与部分逻辑；原 mod 用 diesel 伪装电动来让转速表好看 |
-| engine_aspiration | `natural` / `turbocharged` 等 | 主要影响声音与描述 |
+| engine_aspiration | `natural` / `turbocharger` / `supercharger` | 进气形式标记；默认 `turbocharger`，电动车强制按 `natural` 处理。**不是动力倍率**，改它不会直接加马力 |
 | volume | 引擎排量（升） | **不是音量！** 影响质量、惯量、油耗、阻力矩。原 mod 电动版把 volume 注释掉了，默认 0 |
 | resistance_torque | 内部阻力矩 | 常见 `-1.00`；绝对值越大，松油门减速越明显 |
 | consumption_coef | 油耗系数 | 越大越费油 |
@@ -84,6 +84,11 @@ a = (轮上驱动力 − 行驶阻力) ÷ 质量
 | engine_brake_positions | 发动机制动档位数量 | 例如 3 档 |
 | engine_brake_downshift | 发动机制动时是否自动降档 | 0/1 |
 | extra | 其它任意属性 | 例如 `rpm_limit_hysteresis: 100`，按 `.sii` 原样写入 |
+
+> `engine_aspiration` 只描述“进气形式”，不是涡轮压力或马力倍率。官方文档可接受值只有
+> `natural`、`turbocharger`、`supercharger`，缺省为 `turbocharger`；`type: electric`
+> 的引擎会被强制当作 `natural`。想让柴油车更有力，改 `torque` 和 `torque_curve`，
+> 不要指望切换这个字段。
 
 ### 2.4 扭矩曲线怎么画
 
