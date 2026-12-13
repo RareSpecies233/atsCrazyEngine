@@ -129,17 +129,43 @@ def prepare(mm: ModModel, project: dict) -> tuple[dict[str, bytes], dict]:
     report = {
         'mode': (p.get('export') or {}).get('mode', 'override'),
         'engines': [], 'transmissions': [], 'chassis': [], 'sound': [],
+        'deleted': [],
         'warnings': [],
     }
 
     def in_scope(truck):
         return scope is None or truck in scope
 
+    deleted = p.get('deleted') or {}
+    del_engines = set(deleted.get('engines') or [])
+    del_trans = set(deleted.get('transmissions') or [])
+    empty_def = sii.encode('SiiNunit\n{\n}\n')
+    for key in sorted(del_engines):
+        var = mm.engines.get(key)
+        if var is None:
+            continue
+        for inst in var.instances:
+            if in_scope(inst.truck):
+                files[inst.relpath] = empty_def
+        report['deleted'].append({'kind': 'engine', 'variant': key,
+                                  'trucks': len([i for i in var.instances if in_scope(i.truck)])})
+    for key in sorted(del_trans):
+        var = mm.transmissions.get(key)
+        if var is None:
+            continue
+        for inst in var.instances:
+            if in_scope(inst.truck):
+                files[inst.relpath] = empty_def
+        report['deleted'].append({'kind': 'transmission', 'variant': key,
+                                  'trucks': len([i for i in var.instances if in_scope(i.truck)])})
+
     engines = p.get('engines') or {}
     transmissions = p.get('transmissions') or {}
 
     # ------------------------------------------------------ transmissions
     for key, spec in transmissions.items():
+        if key in del_trans:
+            continue
         var = mm.transmissions.get(key)
         if var is None:
             report['warnings'].append(f'未知变速箱 {key}')
@@ -178,6 +204,8 @@ def prepare(mm: ModModel, project: dict) -> tuple[dict[str, bytes], dict]:
 
     # ------------------------------------------------------------ engines
     for key, spec in engines.items():
+        if key in del_engines:
+            continue
         var = mm.engines.get(key)
         if var is None:
             report['warnings'].append(f'未知引擎 {key}')
@@ -519,10 +547,20 @@ def verify(source, addon_path: str, project: dict) -> list[dict]:
     addon = ModSource(id=addon_path, label='addon', kind='archive', path=addon_path)
     overlay = {rel: addon.read_text(rel) for rel in addon.relpaths()}
     mode = (project.get('export') or {}).get('mode', 'override')
+    deleted = project.get('deleted') or {}
+    del_engines = set(deleted.get('engines') or [])
+    del_trans = set(deleted.get('transmissions') or [])
+
+    def is_deleted_file(rel: str) -> bool:
+        rel = rel.replace('\\', '/')
+        key = os.path.splitext(os.path.basename(rel))[0]
+        return ((f'/engine/{key}.sii' in rel and key in del_engines)
+                or (f'/transmission/{key}.sii' in rel and key in del_trans))
 
     for rel, text in overlay.items():
         if not rel.endswith('.sii'):
             continue
+        deleted_here = is_deleted_file(rel)
         if text.count('{') != text.count('}'):
             checks.append({'ok': False, 'what': f'{rel} 大括号平衡',
                            'got': text.count('{'), 'want': text.count('}')})
@@ -531,7 +569,7 @@ def verify(source, addon_path: str, project: dict) -> list[dict]:
         except Exception as exc:
             checks.append({'ok': False, 'what': f'{rel} 解析', 'got': str(exc)})
             continue
-        if not doc.units:
+        if not doc.units and not deleted_here:
             checks.append({'ok': False, 'what': f'{rel} 至少一个 unit', 'got': 0})
         for unit in doc.units:
             if unit.type == ENGINE_TYPE and mode == 'override':
@@ -586,4 +624,19 @@ def verify(source, addon_path: str, project: dict) -> list[dict]:
             truck, mode_ = item.get('truck'), item.get('mode')
             # relpath is recomputed by the caller report; skip if unknown
     checks.insert(0, {'ok': True, 'what': '导出包可解析', 'got': len(overlay)})
+    deleted = project.get('deleted') or {}
+    for key in (deleted.get('engines') or []):
+        hits = [rel for rel in overlay
+                if f'/engine/{key}.sii' in rel.replace('\\', '/')]
+        ok = bool(hits) and all(
+            not any(u.type == ENGINE_TYPE for u in sii.SiiDoc(overlay[rel], rel).units)
+            for rel in hits)
+        checks.append({'ok': ok, 'what': f'已删除引擎 {key}', 'got': len(hits)})
+    for key in (deleted.get('transmissions') or []):
+        hits = [rel for rel in overlay
+                if f'/transmission/{key}.sii' in rel.replace('\\', '/')]
+        ok = bool(hits) and all(
+            not any(u.type == TRANS_TYPE for u in sii.SiiDoc(overlay[rel], rel).units)
+            for rel in hits)
+        checks.append({'ok': ok, 'what': f'已删除变速箱 {key}', 'got': len(hits)})
     return checks

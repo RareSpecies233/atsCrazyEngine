@@ -107,6 +107,7 @@ export function newProject(model) {
     },
     engines: {},
     transmissions: {},
+    deleted: { engines: [], transmissions: [] },
     selected: { engines: [], transmissions: [], trucks: null },
     vehicle: { ...state.defaults },
     sound: { engines: {}, banks: [] },
@@ -125,6 +126,9 @@ export function newProject(model) {
 }
 
 export function adoptProject(proj, { keepHistory = false } = {}) {
+  proj.deleted = proj.deleted || { engines: [], transmissions: [] };
+  proj.deleted.engines = proj.deleted.engines || [];
+  proj.deleted.transmissions = proj.deleted.transmissions || [];
   state.project = proj;
   state.dirty = false;
   state.savedAt = '';

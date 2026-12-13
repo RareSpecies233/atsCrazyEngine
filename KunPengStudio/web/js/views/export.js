@@ -44,6 +44,7 @@ export function render(state) {
       <div class="kv"><span class="k">声音映射</span><span class="v">${Object.keys(state.project?.sound?.engines || {}).length} 个引擎</span></div>
       <div class="kv"><span class="k">自定义 bank</span><span class="v">${(state.project?.sound?.banks || []).length} 个</span></div>
       <div class="kv"><span class="k">6x6 底盘</span><span class="v">${Object.values(state.project?.chassis?.trucks || {}).filter((x) => x?.enabled).length} 台</span></div>
+      <div class="kv"><span class="k">已删除</span><span class="v">${(state.project?.deleted?.engines || []).length} 引擎 / ${(state.project?.deleted?.transmissions || []).length} 变速箱</span></div>
     </div>
 
     <div class="card">

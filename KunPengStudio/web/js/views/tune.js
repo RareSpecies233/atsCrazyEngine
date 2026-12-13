@@ -1,7 +1,8 @@
-import { esc, fmt, num, toast } from '../ui.js';
+import { esc, fmt, num, toast, openModal, closeModal } from '../ui.js';
 import {
   state, engineSpec, transSpec, effectiveTransKey, vehicle, selectEngine, selectTrans,
   updateEngine, updateTrans, updateVehicle, stopPreview, setAudioParam,
+  mutateProject, emit,
 } from '../store.js';
 import { previewChannel } from '../flows.js';
 import { peakOf, interp, evCurve, torqueForHp } from '../physics.js';
@@ -54,6 +55,11 @@ function ladder({ topKmh, gears, step, crawl, diff, circ, limit }) {
 export function render(state) {
   const m = state.model;
   if (!m) return `<div class="empty">尚未打开源 mod。</div>`;
+  const delE = new Set(state.project?.deleted?.engines || []);
+  const delT = new Set(state.project?.deleted?.transmissions || []);
+  const availableEngines = m.engines.filter((e) => !delE.has(e.key));
+  const availableTrans = m.transmissions.filter((t) => !delT.has(t.key));
+  const deletedCount = delE.size + delT.size;
   const spec = engineSpec();
   const tkey = effectiveTransKey();
   const trans = transSpec(tkey);
@@ -83,13 +89,13 @@ export function render(state) {
     <div class="wb-toolbar">
       <div class="wb-group">
         <select id="tuneEngine" class="select-xs">
-          ${m.engines.map((e) => {
+          ${availableEngines.map((e) => {
             const hp = peakOf(engineSpec(e.key)).hp;
             return `<option value="${esc(e.key)}" ${e.key === state.engineKey ? 'selected' : ''}>${esc(e.name || e.key)} · ${fmt(hp)}hp</option>`;
           }).join('')}
         </select>
         <select id="tuneTrans" class="select-xs">
-          ${m.transmissions.map((t) => `<option value="${esc(t.key)}" ${t.key === tkey ? 'selected' : ''}>${esc(t.name || t.key)}</option>`).join('')}
+          ${availableTrans.map((t) => `<option value="${esc(t.key)}" ${t.key === tkey ? 'selected' : ''}>${esc(t.name || t.key)}</option>`).join('')}
         </select>
       </div>
       <div class="wb-kpis">
@@ -104,6 +110,7 @@ export function render(state) {
         <button class="tbtn" data-action="undo" title="Ctrl+Z">撤销</button>
         <button class="tbtn" data-action="redo" title="Ctrl+Shift+Z">重做</button>
         <button class="tbtn" data-action="preset">推荐</button>
+        ${deletedCount ? `<button class="tbtn" id="btnTrash">已删除 ${deletedCount}</button>` : ''}
         <button class="tbtn" data-goto="sound">声音</button>
         <button class="tbtn" data-goto="chassis">6x6</button>
         <button class="tbtn primary" data-goto="export">导出</button>
@@ -112,7 +119,12 @@ export function render(state) {
 
     <div class="wb-grid">
       <section class="pane">
-        <div class="pane-head"><span>引擎</span><span class="dim">${esc(spec?.type || '')} · ${fmt(engLimit)} rpm</span></div>
+        <div class="pane-head"><span>引擎</span>
+          <span class="row" style="gap:6px">
+            <span class="dim">${esc(spec?.type || '')} · ${fmt(engLimit)} rpm</span>
+            <button class="tbtn xs" id="btnDeleteEngine">删除</button>
+          </span>
+        </div>
         <div class="pane-body">
           <div class="chart-compact" id="engineChart">${engineChart(spec, rpm, { w: 620, h: 194, xTickCount: 5 })}</div>
           <div class="row-inline">
@@ -153,7 +165,12 @@ export function render(state) {
       </section>
 
       <section class="pane">
-        <div class="pane-head"><span>变速箱</span><span class="dim">diff ${fmt(diff, 2)} · ${gears.length} 档</span></div>
+        <div class="pane-head"><span>变速箱</span>
+          <span class="row" style="gap:6px">
+            <span class="dim">diff ${fmt(diff, 2)} · ${gears.length} 档</span>
+            <button class="tbtn xs" id="btnDeleteTrans">删除</button>
+          </span>
+        </div>
         <div class="pane-body">
           <div class="form-grid">
             <label class="f"><span>主减速比</span><input data-tf="differential_ratio" type="number" step="0.01" value="${diff}"></label>
@@ -250,6 +267,86 @@ export function bind(root, state) {
 
   root.querySelector('#tuneEngine')?.addEventListener('change', (e) => selectEngine(e.target.value));
   root.querySelector('#tuneTrans')?.addEventListener('change', (e) => selectTrans(e.target.value));
+
+  root.querySelector('#btnDeleteEngine')?.addEventListener('click', () => {
+    const key = state.engineKey;
+    const item = state.model.engines.find((e) => e.key === key);
+    const remaining = state.model.engines.filter(
+      (e) => !(state.project.deleted?.engines || []).includes(e.key));
+    if (remaining.length <= 1) { toast('至少保留一个引擎', 'bad'); return; }
+    if (!confirm(`从导出中删除引擎 ${key}？\n该变体在 ${item?.instance_count || 0} 台卡车上不再出现。`)) return;
+    mutateProject((p) => {
+      delete p.engines[key];
+      p.deleted.engines = p.deleted.engines || [];
+      if (!p.deleted.engines.includes(key)) p.deleted.engines.push(key);
+    });
+    const del = new Set(state.project.deleted.engines);
+    const next = state.model.engines.find((e) => !del.has(e.key));
+    if (next) selectEngine(next.key); else emit();
+    toast('已删除引擎 ' + key);
+  });
+
+  root.querySelector('#btnDeleteTrans')?.addEventListener('click', () => {
+    const key = effectiveTransKey();
+    const remaining = state.model.transmissions.filter(
+      (t) => !(state.project.deleted?.transmissions || []).includes(t.key));
+    if (remaining.length <= 1) { toast('至少保留一个变速箱', 'bad'); return; }
+    const deps = state.model.engines.filter(
+      (e) => e.paired_transmission === key
+        && !(state.project.deleted?.engines || []).includes(e.key));
+    if (state.model.engines.length - deps.length <= 0) {
+      toast('删除后没有引擎可用，已取消', 'bad');
+      return;
+    }
+    let msg = `从导出中删除变速箱 ${key}？`;
+    if (deps.length) {
+      msg += `\n\n有 ${deps.length} 个引擎默认使用它：${deps.map((e) => e.key).join(', ')}。`
+        + '\n这些引擎也会一起从导出中删除。';
+    }
+    if (!confirm(msg)) return;
+    mutateProject((p) => {
+      delete p.transmissions[key];
+      p.deleted.transmissions = p.deleted.transmissions || [];
+      if (!p.deleted.transmissions.includes(key)) p.deleted.transmissions.push(key);
+      for (const e of deps) {
+        delete p.engines[e.key];
+        p.deleted.engines = p.deleted.engines || [];
+        if (!p.deleted.engines.includes(e.key)) p.deleted.engines.push(e.key);
+      }
+    });
+    const delE = new Set(state.project.deleted.engines);
+    const delT = new Set(state.project.deleted.transmissions);
+    const nextE = state.model.engines.find((e) => !delE.has(e.key));
+    if (nextE) selectEngine(nextE.key);
+    const nextT = state.model.transmissions.find((t) => !delT.has(t.key));
+    if (nextT && (!state.transKey || delT.has(state.transKey))) selectTrans(nextT.key);
+    if (!nextE) emit();
+    toast('已删除变速箱 ' + key);
+  });
+
+  root.querySelector('#btnTrash')?.addEventListener('click', () => {
+    const de = state.project.deleted?.engines || [];
+    const dt = state.project.deleted?.transmissions || [];
+    const rows = [
+      ...de.map((k) => `<div class="project-row"><div class="grow"><div class="name">引擎 · ${esc(k)}</div><div class="meta">从导出中移除</div></div><button class="btn sm" data-restore="engines:${esc(k)}">恢复</button></div>`),
+      ...dt.map((k) => `<div class="project-row"><div class="grow"><div class="name">变速箱 · ${esc(k)}</div><div class="meta">从导出中移除</div></div><button class="btn sm" data-restore="transmissions:${esc(k)}">恢复</button></div>`),
+    ];
+    openModal(`
+      <div class="modal-head"><div class="modal-title">已删除的配件</div>
+        <button class="modal-close" data-modal-close>×</button></div>
+      <div class="note">恢复后原厂定义重新出现；之前的调校不会保留。</div>
+      <div class="mt8">${rows.join('') || '<div class="empty">没有删除项</div>'}</div>
+    `, (modal) => {
+      modal.querySelectorAll('[data-restore]').forEach((btn) => btn.addEventListener('click', () => {
+        const [kind, key] = btn.dataset.restore.split(':');
+        mutateProject((p) => {
+          p.deleted[kind] = (p.deleted[kind] || []).filter((x) => x !== key);
+        });
+        closeModal();
+        toast('已恢复 ' + key);
+      }));
+    });
+  });
 
   root.querySelector('#btnGenEv')?.addEventListener('click', () => {
     const hp = num(root.querySelector('#genHp').value, 4000);

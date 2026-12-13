@@ -49,6 +49,7 @@ def new_project(source, model: ModModel | None = None, name: str = '') -> dict:
         },
         'engines': {},
         'transmissions': {},
+        'deleted': {'engines': [], 'transmissions': []},
         'selected': {'engines': [], 'transmissions': [], 'trucks': None},
         'vehicle': {},
         'sound': {'engines': {}, 'banks': []},
@@ -75,6 +76,9 @@ def normalize(project: dict) -> dict:
     p.setdefault('source', {})
     p.setdefault('engines', {})
     p.setdefault('transmissions', {})
+    p.setdefault('deleted', {})
+    p['deleted'].setdefault('engines', [])
+    p['deleted'].setdefault('transmissions', [])
     p.setdefault('selected', {})
     p['selected'].setdefault('engines', [])
     p['selected'].setdefault('transmissions', [])
