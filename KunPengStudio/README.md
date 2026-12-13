@@ -43,7 +43,7 @@ engine.sii  →  @include "sound1.sui"
             →  source="/sound/bluebus/og.bank#motor/og/motor"
 ```
 
-工作室会解析这整条链，并允许把任意通道映射到源 mod 里的其它事件，或你导入的自定义 bank。
+工作室会解析这整条链，并允许把引擎的 5 个通道（`engine` / `start_bad` / `exhaust` / `turbo` / `remote`）映射到源 mod 里的其它事件，或你导入的自定义 bank。驾驶室/底盘/内饰的通道目前还没有做成可视化编辑。
 
 试听使用游戏自带的 `fmodstudio.dll`（2.3.11）+ 随包附带的 `data/audio/master/master.bank`（13 KB 总线定义），按事件 GUID 加载并设置 `rpm` / `load` 参数。**声音从本机扬声器输出，Web 只负责控制参数**；不重新分发 FMOD SDK。
 
@@ -78,8 +78,8 @@ powered_axle[]: true    # 后二轴
 
 - 倒挡不再是逗号分隔的文本框，而是独立表格：每个倒挡的速比、1000 rpm 车速、断油车速都可编辑/增删。
 - “按目标倒车极速生成”会用 `|速比| = 断油转速 × 轮周长 × 60 ÷ (1000 × 目标车速 × 主减速比)` 反算，默认目标 **12 km/h**；4000 hp 下建议控制在 8–15 km/h，超过 20 km/h 会显示红色警告。
-- 引擎“更多参数”里可改 `type`、`engine_aspiration`、`price`、`unlock`、`icon`、`volume`、`resistance_torque`、`consumption_coef`、`adblue_consumption`、`engine_brake`、`engine_brake_positions`、`info[]` 和任意额外属性。
-- 变速箱“更多参数”里可改 `price`、`unlock`、`icon`、`stall_torque_ratio`、`retarder` 和任意额外属性。
+- 引擎高级字段里可改 `type`、`engine_aspiration`、`price`、`unlock`、`icon`、`part_type`、`volume`、`resistance_torque`、`consumption_coef`、`adblue_consumption`、`engine_brake`、`engine_brake_positions`、`engine_brake_downshift`、`info[]`（可关闭自动重算）和任意额外属性。
+- 变速箱高级字段里可改 `price`、`unlock`、`icon`、`part_type`、`stall_torque_ratio`、`retarder` 和任意额外属性。
 - 顶栏右侧按钮切换浅色/深色主题，选择会保存在浏览器里。
 
 ## 删除 / 恢复引擎与变速箱

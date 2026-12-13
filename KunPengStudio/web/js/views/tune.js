@@ -143,18 +143,20 @@ export function render(state) {
             <label class="f"><span>power range</span><input data-ef="rpm_range_power" value="${pairText(spec?.rpm_range_power)}"></label>
             <label class="f"><span>name</span><input data-ef="name" value="${esc(spec?.name || '')}"></label>
           </div>
-          <div class="form-grid">
+          <div class="form-grid three">
             <label class="f"><span>type</span><select data-ex="type"><option value="electric" ${spec?.type === 'electric' ? 'selected' : ''}>electric</option><option value="diesel" ${spec?.type === 'diesel' ? 'selected' : ''}>diesel</option></select></label>
             <label class="f"><span>aspiration</span><input data-ex="engine_aspiration" value="${esc(spec?.engine_aspiration || '')}"></label>
             <label class="f"><span>price</span><input data-ex="price" type="number" value="${num(spec?.price)}"></label>
             <label class="f"><span>unlock</span><input data-ex="unlock" type="number" value="${num(spec?.unlock)}"></label>
             <label class="f"><span>icon</span><input data-ex="icon" value="${esc(spec?.icon || '')}"></label>
+            <label class="f"><span>part_type</span><input data-ex="part_type" value="${esc(spec?.part_type || '')}"></label>
             <label class="f"><span>volume</span><input data-ex="volume" type="number" step="0.1" value="${num(spec?.volume)}"></label>
             <label class="f"><span>resistance_torque</span><input data-ex="resistance_torque" type="number" step="0.01" value="${num(spec?.resistance_torque)}"></label>
             <label class="f"><span>consumption_coef</span><input data-ex="consumption_coef" type="number" step="0.01" value="${num(spec?.consumption_coef)}"></label>
             <label class="f"><span>adblue</span><input data-ex="adblue_consumption" type="number" step="0.1" value="${num(spec?.adblue_consumption)}"></label>
             <label class="f"><span>engine_brake</span><input data-ex="engine_brake" type="number" step="0.1" value="${num(spec?.engine_brake)}"></label>
             <label class="f"><span>brake_positions</span><input data-ex="engine_brake_positions" type="number" value="${num(spec?.engine_brake_positions)}"></label>
+            <label class="f"><span>brake_downshift</span><input data-ex="engine_brake_downshift" type="number" value="${num(spec?.engine_brake_downshift)}"></label>
             <label class="f check"><input type="checkbox" data-ex="auto_info" ${spec?.auto_info !== false ? 'checked' : ''}> 自动重算 info</label>
           </div>
           <div class="form-grid two">
@@ -224,6 +226,7 @@ export function render(state) {
           </div>
           <div class="form-grid two">
             <label class="f"><span>icon</span><input data-tx="icon" value="${esc(trans?.icon || '')}"></label>
+            <label class="f"><span>part_type</span><input data-tx="part_type" value="${esc(trans?.part_type || '')}"></label>
             <label class="f"><span>其它属性</span><textarea data-tx="extra" rows="2">${esc(extraT)}</textarea></label>
           </div>
         </div>
@@ -375,7 +378,7 @@ export function bind(root, state) {
     if (f === 'auto_info') { updateEngine(ekey, { auto_info: input.checked }); return; }
     if (f === 'info') { updateEngine(ekey, { info: input.value.split('\n').map((s) => s.trim()).filter(Boolean) }); return; }
     if (f === 'extra') { updateEngine(ekey, { extra: parseExtra(input.value) }); return; }
-    if (['type', 'engine_aspiration', 'icon'].includes(f)) { updateEngine(ekey, { [f]: input.value }); return; }
+    if (['type', 'engine_aspiration', 'icon', 'part_type'].includes(f)) { updateEngine(ekey, { [f]: input.value }); return; }
     updateEngine(ekey, { [f]: num(input.value) });
   }));
 
@@ -462,7 +465,7 @@ export function bind(root, state) {
   root.querySelectorAll('[data-tx]').forEach((input) => input.addEventListener('change', () => {
     const f = input.dataset.tx;
     if (f === 'extra') { updateTrans(tkey, { extra: parseExtra(input.value) }); return; }
-    if (f === 'icon') { updateTrans(tkey, { icon: input.value }); return; }
+    if (f === 'icon' || f === 'part_type') { updateTrans(tkey, { [f]: input.value }); return; }
     updateTrans(tkey, { [f]: num(input.value) });
   }));
 

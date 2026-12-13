@@ -48,10 +48,10 @@ def _engine_changes(spec: dict) -> dict:
         ch['info'] = [sii.quote(t) for t in spec['info']]
     if spec.get('name'):
         ch['name'] = sii.quote(spec['name'])
-    for key in ('type', 'engine_aspiration'):
+    for key in ('type', 'engine_aspiration', 'part_type'):
         if spec.get(key) is not None:
             ch[key] = str(spec[key])
-    for key in ('price', 'unlock', 'engine_brake_positions'):
+    for key in ('price', 'unlock', 'engine_brake_positions', 'engine_brake_downshift'):
         if spec.get(key) is not None:
             ch[key] = fnum(spec[key], 0)
     for key in ('volume', 'resistance_torque', 'consumption_coef',
@@ -82,6 +82,8 @@ def _trans_changes(spec: dict) -> dict:
             ch[key] = fnum(spec[key], 0)
     if spec.get('icon'):
         ch['icon'] = sii.quote(spec['icon'])
+    if spec.get('part_type') is not None:
+        ch['part_type'] = str(spec['part_type'])
     if spec.get('name'):
         ch['name'] = sii.quote(spec['name'])
     for k, v in (spec.get('extra') or {}).items():

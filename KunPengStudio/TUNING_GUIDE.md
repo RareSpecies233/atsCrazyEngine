@@ -5,6 +5,23 @@
 > 先记住一句话：**马力决定能跑多快，齿比决定在哪个速度用上马力，轮胎/质量/风阻决定马力够不够用。**
 > 调校不是把所有数字拉满，而是让这几件事互相匹配。
 
+## 0. 界面结构（先认路）
+
+「调校台」是一页三栏的 IDE 式布局：
+
+| 区域 | 内容 |
+|---|---|
+| 顶部工具栏 | 引擎选择、变速箱选择、马力/扭矩/极速/0-100/倒车 KPI、撤销/重做/推荐/已删除/声音/6x6/导出 |
+| 左栏「引擎」 | 扭矩/功率曲线、目标马力生成、基础参数、高级参数、info/其它属性 |
+| 中栏「变速箱」 | 主减速比、前进档表、档位生成器、倒挡表、高级参数 |
+| 右栏「联动模拟」 | 车速-转速、轮上驱动力、加速度、转速游标与试听、车辆参数 |
+
+- 左侧导航栏可以折叠成图标栏（品牌右侧按钮）。
+- 右上角按钮切换浅色/深色主题，选择会记住。
+- 删除的引擎/变速箱可以从工具栏「已删除 N」里恢复。
+
+下面的参数表都按**界面上实际显示的标签**来写，括号里是对应的 `.sii` 键。
+
 ---
 
 ## 1. 动力链与四个公式
@@ -44,10 +61,24 @@ a = (轮上驱动力 − 行驶阻力) ÷ 质量
 
 ## 2. 引擎参数
 
+### 2.0 界面标签对照
+
+| 界面标签 | SII 键 |
+|---|---|
+| `torque Nm` | `torque` |
+| `rpm_idle` / `rpm_limit` / `neutral` | `rpm_idle` / `rpm_limit` / `rpm_limit_neutral` |
+| `low range` / `high range` / `power range` | `rpm_range_low_gear` / `rpm_range_high_gear` / `rpm_range_power` |
+| `name` / `price` / `unlock` / `icon` / `part_type` | 同名键 |
+| `type` / `aspiration` | `type` / `engine_aspiration` |
+| `volume` / `resistance_torque` / `consumption_coef` | 同名键 |
+| `adblue` / `engine_brake` / `brake_positions` / `brake_downshift` | `adblue_consumption` / `engine_brake` / `engine_brake_positions` / `engine_brake_downshift` |
+| `自动重算 info` / `info[]` | 工具内部开关 / `info[]` |
+| `其它属性` | 任意键，按 `key: value` 写入 |
+
 ### 2.1 核心物理
 
-| 界面字段 | SII 键 | 作用 | 调大 | 调小 |
-|---|---|---|---|---|
+| SII 键 | 作用 | 调大 | 调小 |
+|---|---|---|---|
 | torque 峰值 Nm | `torque` | 扭矩曲线的基准值，所有 `torque_curve[]` 系数都乘在它上面 | 更有劲、更费油、更容易打滑 | 更温和 |
 | 扭矩曲线 | `torque_curve[]` | `(rpm, 系数)` 列表，系数 0–1.2；定义域外钳制到端点 | 高转速段更饱满 | 高转掉得很快 |
 | rpm_limit 断油 | `rpm_limit` | 最高转速，也是最高档算极速的转速 | 极速更高、声音更尖，但扭矩曲线末端可能已经没力 | 更早断油 |
@@ -120,6 +151,18 @@ rpm > 平台转速：系数 = 平台转速 / rpm
 
 ## 3. 变速箱参数
 
+### 3.0 界面标签对照
+
+| 界面标签 | SII 键 |
+|---|---|
+| `主减速比` | `differential_ratio` |
+| `crawls` | `crawls` |
+| 档位表 `档名` / `速比` | `transmission_names.forward[]` / `ratios_forward[]` |
+| 倒挡表 `速比` | `ratios_reverse[]` |
+| `price` / `unlock` / `icon` / `part_type` | 同名键 |
+| `stall_ratio` / `retarder` | `stall_torque_ratio` / `retarder` |
+| `其它属性` | 任意键，按 `key: value` 写入 |
+
 | 字段 | SII 键 | 作用 | 调大 | 调小 |
 |---|---|---|---|---|
 | 主减速比 | `differential_ratio` | 后桥总减速比，所有档位共用 | 加速更强、极速更低 | 极速更高、加速更弱 |
@@ -129,7 +172,7 @@ rpm > 平台转速：系数 = 平台转速 / rpm
 | 档位名称 | `transmission_names.forward[]` | 商店/HUD 显示的名字 | — | — |
 | stall_torque_ratio | `stall_torque_ratio` | 液力变矩器放大倍数，自动挡起步用 | 起步更有力、更热、更费油 | 起步更柔 |
 | retarder | `retarder` | 缓速器档数/强度 | 下坡更稳 | 更弱 |
-| price / unlock / icon | 同引擎 | 商店显示 | — | — |
+| price / unlock / icon / part_type | 同引擎 | 商店显示 | — | — |
 
 ### 3.1 档位阶梯怎么排
 
@@ -166,19 +209,26 @@ rpm > 平台转速：系数 = 平台转速 / rpm
 
 `crawls: 1` 表示第一个前进档是爬行档，只影响显示和自动换挡策略；它**不会**自动帮你加一个减速比。要真正的爬行档，必须在 `ratios_forward[]` 里写一个更大的速比，再把 `crawls` 设成 1。
 
+### 3.4 删除 / 恢复
+
+- 引擎栏、变速箱栏标题右侧的「删除」会把该配件从导出包里移除；
+- 删除变速箱时，如果还有引擎默认使用它，会列出这些引擎并一起删除；
+- 工具栏「已删除 N」打开回收站，可以逐项恢复；
+- 删除是通过导出空 `SiiNunit { }` 覆盖原 def 实现的，所以和覆盖模式一样需要更高的加载优先级。
+
 ---
 
 ## 4. 车辆参数（只影响估算，不写进 mod）
 
-| 字段 | 作用 | 怎么估 |
-|---|---|---|
-| 轮周长 | 决定车速与轮上力臂 | 295/75R22.5 约 3.13 m；用实测极速反推更准 |
-| 总质量 | 加速、爬坡、滚阻 | 车头 + 挂车 + 货，36 t 是常见满载 |
-| 空气阻力 | `F = air × v²` | 原版 `physics.sii` 是 3.0 |
-| 滚阻 kg/t | 轮胎滚动阻力 | 常见 5–7 |
-| 传动效率 | 变速箱/传动轴损失 | 0.90–0.95 |
-| 附着系数 μ | 轮胎抓地 | 干沥青 0.8，湿滑更低 |
-| 驱动轴/总轴数 | 抓地上限 | 6x4 = 2/3，6x6 = 3/3 |
+| 界面标签 | 内部键 | 作用 | 怎么估 |
+|---|---|---|---|
+| `轮周长` | `wheel_circumference` | 决定车速与轮上力臂 | 295/75R22.5 约 3.13 m；用实测极速反推更准 |
+| `质量 kg` | `mass` | 加速、爬坡、滚阻 | 车头 + 挂车 + 货，36 t 是常见满载 |
+| `空气阻力` | `air_resistance` | `F = air × v²` | 原版 `physics.sii` 是 3.0 |
+| `滚阻` | `rrc` | 轮胎滚动阻力（kg/t） | 常见 5–7 |
+| `效率` | `efficiency` | 变速箱/传动轴损失 | 0.90–0.95 |
+| `附着 μ` | `mu` | 轮胎抓地 | 干沥青 0.8，湿滑更低 |
+| `驱动轴` / `总轴数` | `driven_axles` / `total_axles` | 抓地上限 | 6x4 = 2/3，6x6 = 3/3 |
 
 这些数字不导出，只用于联动模拟和推荐调校。想让估算更贴近你的车，先改轮周长和质量。
 
@@ -247,6 +297,7 @@ engine.sii → @include "soundX.sui"
 ```
 
 - 通道：`engine` / `start_bad` / `exhaust` / `turbo` / `remote`；
+- 界面目前只展开**引擎的 5 个通道**；驾驶室/底盘/内饰的 `.sui` 还没有做成可视化编辑；
 - FMOD 参数：`rpm`、`load`、`play`（工具自动把 `play` 设为 1，保证持续播放）；
 - `.soundref` 只支持 `source` 和 `position_offset`，**没有音量/音高字段**；
 - 变速箱没有独立音效定义，换挡声在 engine/interior bank 内；

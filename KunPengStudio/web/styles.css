@@ -501,6 +501,7 @@ details pre { margin: 8px 0 0; }
 .f.check { flex-direction: row; align-items: center; gap: 5px; font-size: 10px; color: var(--muted); }
 .f.check input { width: 13px; height: 13px; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; margin-top: 6px; }
+.form-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .form-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .form-grid.two .f textarea { min-height: 44px; }
 .row-inline { display: flex; align-items: flex-end; gap: 5px; margin-top: 6px; }
