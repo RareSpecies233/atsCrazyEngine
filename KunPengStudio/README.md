@@ -4,6 +4,8 @@
 
 它读取你已安装的源 mod（默认自动识别 KunPengEngineSeries），只导出**额外的追加 `.scs`**，原 mod 与存档不被修改。
 
+> 第一次调校先看 **[调校入门](TUNING_GUIDE.md)**：每个引擎/变速箱/车辆参数的作用、公式和推荐起手值都在里面。
+
 ![studio](https://img.shields.io/badge/Python-3.10%2B-3776AB) ![web](https://img.shields.io/badge/Web-zero--build-f5b642)
 
 ## 功能
@@ -117,6 +119,7 @@ my-project.kpstudio
 KunPengStudio/
 ├─ run.py                     # 入口（界面 / sources / selftest）
 ├─ start.ps1
+├─ TUNING_GUIDE.md            # 调校入门：参数作用、公式、流程
 ├─ kpstudio/
 │  ├─ server.py               # 本地 HTTP API + 静态文件
 │  ├─ source.py               # mod 发现 / 文件夹 / .scs / .zip / 指纹
