@@ -128,6 +128,22 @@ def main() -> int:
     check(any(n.endswith('kp16e8n70btune.sii') for n in res2['entries']), '新增引擎 unit')
     check(any(n.endswith('kpsebtune.sii') for n in res2['entries']), '新增变速箱 unit')
 
+    # Regression: an engine whose paired transmission was NOT tuned must fall
+    # back to the original transmission, not point at a missing *tune.sii.
+    p_partial = P.new_project(src, mm, 'partial-additive')
+    p_partial['engines'] = {'kp16e8n70': tune['engines']['kp16e8n70']}
+    p_partial['transmissions'] = {'kpseb': tune['transmissions']['kpseb']}
+    p_partial['export']['mode'] = 'additive'
+    res3 = build_export(mm, p_partial, os.path.join(tmp, 'partial.scs'))
+    check(res3['ok'], f"部分新增导出自检 {res3['summary']['passed']}/{res3['summary']['total']}")
+    with zipfile.ZipFile(res3['path']) as z3:
+        rel3 = next((n for n in z3.namelist()
+                     if n.endswith('peterbilt.389/engine/kp16e8n70tune.sii')), None)
+        defaults = [l for l in z3.read(rel3).decode('utf-8').splitlines()
+                    if 'defaults' in l] if rel3 else []
+    check(bool(defaults) and 'kpsea.sii' in defaults[0], '未调变速箱时回退原厂 defaults')
+    check(not any('kpseatune.sii' in d for d in defaults), '不引用未生成的 Tuned 变速箱')
+
     print('\n' + ('全部通过' if not FAILED else f'{len(FAILED)} 项失败'))
     for f in FAILED:
         print('  FAIL:', f)

@@ -223,7 +223,7 @@ def prepare(mm: ModModel, project: dict) -> tuple[dict[str, bytes], dict]:
                     doc.apply(unit.name, ch)
                     files[inst.relpath] = sii.encode(doc.text)
             else:
-                rel, text, incs = _additive_engine(mm, inst, spec)
+                rel, text, incs = _additive_engine(mm, inst, spec, p)
                 files[rel] = sii.encode(text)
                 for inc in incs:
                     if mm.source.exists(inc) and inc not in files:
@@ -367,14 +367,20 @@ def _description(p: dict, report: dict) -> str:
 
 
 # ------------------------------------------------------------- additive mode
-def _additive_engine(mm: ModModel, inst, spec: dict):
+def _additive_engine(mm: ModModel, inst, spec: dict, project: dict):
     truck = inst.truck
     key = os.path.splitext(os.path.basename(inst.relpath))[0]
     new_key = key + 'tune'
     new_unit = f'{new_key}.{truck}.engine'
     trans_key = (inst.data.get('paired_transmission') or '')
     twin = trans_key + 'tune' if trans_key else ''
-    default_path = f'/{APPEAR}/{truck}/transmission/{twin or trans_key}.sii'
+    tuned_trans = (project.get('transmissions') or {})
+    deleted_trans = set((project.get('deleted') or {}).get('transmissions') or [])
+    has_tuned_trans = bool(trans_key) and trans_key in tuned_trans and trans_key not in deleted_trans
+    # Only point at a Tuned transmission when it is actually included in this
+    # package; otherwise fall back to the original one.
+    default_path = (f'/{APPEAR}/{truck}/transmission/{twin if has_tuned_trans else trans_key}.sii'
+                    if trans_key else '')
     others = sorted({os.path.splitext(os.path.basename(i.relpath))[0]
                      for v in mm.transmissions.values() for i in v.instances if i.truck == truck})
     info = spec.get('info') or inst.data.get('info') or []
