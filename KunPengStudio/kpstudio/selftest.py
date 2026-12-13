@@ -100,6 +100,7 @@ def main() -> int:
     check(gen['powered'] == [True, True, True], '三轴全驱')
     check('kp6x6' in gen['relpath'] and gen['text'].count('{') == gen['text'].count('}'), 'def 结构完整')
     check(('@include "sound.sui"' in gen['text']), '保留 sound.sui 引用')
+    check('conflict_with' not in gen['text'], '移除 cabin 冲突（商店可选）')
 
     print('\n[6] 声音通道解析')
     si = sound.SoundIndex(mm)
@@ -128,21 +129,21 @@ def main() -> int:
     check(any(n.endswith('kp16e8n70btune.sii') for n in res2['entries']), '新增引擎 unit')
     check(any(n.endswith('kpsebtune.sii') for n in res2['entries']), '新增变速箱 unit')
 
-    # Regression: an engine whose paired transmission was NOT tuned must fall
-    # back to the original transmission, not point at a missing *tune.sii.
-    p_partial = P.new_project(src, mm, 'partial-additive')
-    p_partial['engines'] = {'kp16e8n70': tune['engines']['kp16e8n70']}
-    p_partial['transmissions'] = {'kpseb': tune['transmissions']['kpseb']}
-    p_partial['export']['mode'] = 'additive'
-    res3 = build_export(mm, p_partial, os.path.join(tmp, 'partial.scs'))
-    check(res3['ok'], f"部分新增导出自检 {res3['summary']['passed']}/{res3['summary']['total']}")
+    # Regression: additive mode with only the engine tuned must auto-include
+    # its paired transmission and point defaults[] at the generated tune.
+    p_auto = P.new_project(src, mm, 'auto-transmission')
+    p_auto['engines'] = {'kp16e8n70': tune['engines']['kp16e8n70']}
+    p_auto['transmissions'] = {}
+    p_auto['export']['mode'] = 'additive'
+    res3 = build_export(mm, p_auto, os.path.join(tmp, 'auto-trans.scs'))
+    check(res3['ok'], f"自动配对变速箱自检 {res3['summary']['passed']}/{res3['summary']['total']}")
+    check(any(n.endswith('kpseatune.sii') for n in res3['entries']), '自动生成配对变速箱')
     with zipfile.ZipFile(res3['path']) as z3:
         rel3 = next((n for n in z3.namelist()
                      if n.endswith('peterbilt.389/engine/kp16e8n70tune.sii')), None)
         defaults = [l for l in z3.read(rel3).decode('utf-8').splitlines()
                     if 'defaults' in l] if rel3 else []
-    check(bool(defaults) and 'kpsea.sii' in defaults[0], '未调变速箱时回退原厂 defaults')
-    check(not any('kpseatune.sii' in d for d in defaults), '不引用未生成的 Tuned 变速箱')
+    check(bool(defaults) and 'kpseatune.sii' in defaults[0], 'defaults 指向自动生成的 Tuned 变速箱')
 
     print('\n' + ('全部通过' if not FAILED else f'{len(FAILED)} 项失败'))
     for f in FAILED:

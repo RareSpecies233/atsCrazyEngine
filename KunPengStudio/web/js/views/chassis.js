@@ -83,6 +83,7 @@ export function render(state) {
         </details>
       ` : `<div class="empty">点击左侧卡车行生成预览。</div>`}
       <div class="warn mt8">前轴驱动在官方 def 中没有先例，需要在游戏里实测一次；如果不兼容，可把模式切回 6x4（双后驱）。</div>
+      <div class="note mt8">生成时会移除原厂模板的驾驶室 <span class="mono">conflict_with[]</span>，所以 standard / exclusive 驾驶室下也能在商店看到 6x6。</div>
     </div>
   </div>`;
 }

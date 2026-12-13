@@ -70,6 +70,7 @@ powered_axle[]: true    # 后二轴
 
 - 外观与 6x4 相同（本来就是三轴六轮），但六轮全驱；
 - 不需要改 PMD/PMG 模型；
+- 生成时会移除原厂模板的 `conflict_with[]` 驾驶室冲突，避免当前驾驶室是 standard/exclusive 时商店里看不到 6x6；
 - 前轴驱动在官方 def 中没有先例，**需要进游戏实测一次**；若表现异常，把模式切回“6x4 双后驱”。
 
 底盘模板来自 `data/chassis_catalog.json`，是从本机游戏 DLC 里提取的 19 台车的 6x4/8x6 原始 def 文本。重建方式见下文。
@@ -79,7 +80,7 @@ powered_axle[]: true    # 后二轴
 - 倒挡不再是逗号分隔的文本框，而是独立表格：每个倒挡的速比、1000 rpm 车速、断油车速都可编辑/增删。
 - “按目标倒车极速生成”会用 `|速比| = 断油转速 × 轮周长 × 60 ÷ (1000 × 目标车速 × 主减速比)` 反算，默认目标 **12 km/h**；4000 hp 下建议控制在 8–15 km/h，超过 20 km/h 会显示红色警告。
 - 引擎高级字段里可改 `type`、`engine_aspiration`、`price`、`unlock`、`icon`、`part_type`、`volume`、`resistance_torque`、`consumption_coef`、`adblue_consumption`、`engine_brake`、`engine_brake_positions`、`engine_brake_downshift`、`info[]`（可关闭自动重算）和任意额外属性。
-- 变速箱高级字段里可改 `price`、`unlock`、`icon`、`part_type`、`stall_torque_ratio`、`retarder` 和任意额外属性。
+- 变速箱高级字段里可改 `name`、`price`、`unlock`、`icon`、`part_type`、`stall_torque_ratio`、`retarder` 和任意额外属性。
 - 顶栏右侧按钮切换浅色/深色主题，选择会保存在浏览器里。
 
 ## 删除 / 恢复引擎与变速箱
@@ -110,7 +111,7 @@ my-project.kpstudio
 
 - **覆盖参数（override）**：沿用原配件名，只替换数值。需要本 mod 在游戏 Mod 管理器里**优先级高于**源 mod。
 - **新增配件（additive）**：新路径的 `...tune` 引擎/变速箱，不覆盖任何文件，与加载顺序无关。
-- 新增模式只在本次**真正生成了 Tuned 变速箱**时，才把引擎的 `defaults[]` 指向它；只调引擎、没调配对变速箱时会自动回退原厂变速箱，不会产生悬空引用。
+- 新增模式会为调校的引擎**自动补上配对变速箱**（原厂值），并把引擎 `defaults[]` 指向该 Tuned 变速箱；所以只调引擎也会导出变速箱。若该变速箱被删除，则不补。
 
 导出后自动回读 `.scs` 做自检：数值、`defaults[]` 引用、`transmission_names` 链接、6x6 驱动轴数量、模型路径、括号平衡等。
 

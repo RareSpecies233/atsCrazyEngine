@@ -224,7 +224,8 @@ export function render(state) {
               </tbody>
             </table>
           </div>
-          <div class="form-grid two">
+          <div class="form-grid three">
+            <label class="f"><span>name</span><input data-tx="name" value="${esc(trans?.name || '')}"></label>
             <label class="f"><span>icon</span><input data-tx="icon" value="${esc(trans?.icon || '')}"></label>
             <label class="f"><span>part_type</span><input data-tx="part_type" value="${esc(trans?.part_type || '')}"></label>
             <label class="f"><span>其它属性</span><textarea data-tx="extra" rows="2">${esc(extraT)}</textarea></label>
@@ -465,7 +466,7 @@ export function bind(root, state) {
   root.querySelectorAll('[data-tx]').forEach((input) => input.addEventListener('change', () => {
     const f = input.dataset.tx;
     if (f === 'extra') { updateTrans(tkey, { extra: parseExtra(input.value) }); return; }
-    if (f === 'icon' || f === 'part_type') { updateTrans(tkey, { [f]: input.value }); return; }
+    if (f === 'icon' || f === 'part_type' || f === 'name') { updateTrans(tkey, { [f]: input.value }); return; }
     updateTrans(tkey, { [f]: num(input.value) });
   }));
 

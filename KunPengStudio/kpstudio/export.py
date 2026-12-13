@@ -162,7 +162,35 @@ def prepare(mm: ModModel, project: dict) -> tuple[dict[str, bytes], dict]:
                                   'trucks': len([i for i in var.instances if in_scope(i.truck)])})
 
     engines = p.get('engines') or {}
-    transmissions = p.get('transmissions') or {}
+    transmissions = dict(p.get('transmissions') or {})
+
+    # Additive mode ships new accessory units.  If the user tuned an engine but
+    # not its paired transmission, auto-include that transmission with stock
+    # values so the engine's defaults[] can point at a real *tune.sii.
+    if report['mode'] == 'additive':
+        for ekey in engines:
+            if ekey in del_engines:
+                continue
+            evar = mm.engines.get(ekey)
+            if evar is None:
+                continue
+            paired = evar.sample.data.get('paired_transmission')
+            if not paired or paired in del_trans or paired in transmissions:
+                continue
+            tvar = mm.transmissions.get(paired)
+            if tvar is None:
+                continue
+            d = tvar.sample.data
+            transmissions[paired] = {
+                'ratios_forward': d['ratios_forward'],
+                'ratios_reverse': d['ratios_reverse'],
+                'differential_ratio': d['differential_ratio'],
+                'crawls': d['crawls'],
+                'names': d['names'],
+                'stall_torque_ratio': d.get('stall_torque_ratio'),
+            }
+            report['warnings'].append(f'自动包含配对变速箱 {paired}（原厂值，可在变速箱栏改名/调校）')
+    p_eff = {**p, 'transmissions': transmissions}
 
     # ------------------------------------------------------ transmissions
     for key, spec in transmissions.items():
@@ -223,7 +251,7 @@ def prepare(mm: ModModel, project: dict) -> tuple[dict[str, bytes], dict]:
                     doc.apply(unit.name, ch)
                     files[inst.relpath] = sii.encode(doc.text)
             else:
-                rel, text, incs = _additive_engine(mm, inst, spec, p)
+                rel, text, incs = _additive_engine(mm, inst, spec, p_eff)
                 files[rel] = sii.encode(text)
                 for inc in incs:
                     if mm.source.exists(inc) and inc not in files:
@@ -606,7 +634,9 @@ def verify(source, addon_path: str, project: dict) -> list[dict]:
                 key = unit.name.split('.')[0]
                 if key.endswith('tune'):
                     base = key[:-4]
-                    checks.append({'ok': base in (project.get('transmissions') or {}),
+                    # Auto-included paired transmissions are not in the original
+                    # project dict, so only verify that the unit/name is valid.
+                    checks.append({'ok': bool(base),
                                    'what': f'{rel} 新增变速箱 unit', 'got': base})
             if unit.type == 'accessory_chassis_data':
                 powered = [p.value.strip().lower() for p in unit.family('powered_axle')]

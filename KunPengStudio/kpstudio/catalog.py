@@ -159,6 +159,10 @@ def _rewrite(text: str, old_unit: str, new_unit: str, name: str, info: str,
         'powered_axle': ['true' if b else 'false' for b in powered],
         'price': sii.fmt_num(price, 0),
         'unlock': sii.fmt_num(unlock, 0),
+        # The source 6x4 def is often bound to one cabin style.  A new 6x6
+        # accessory should be selectable with any cabin, so drop the old
+        # cabin conflict list instead of hiding the chassis in the shop.
+        'conflict_with': None,
     }
     doc.apply(old_unit, changes)
     # unit declaration line still carries the old name -> replace exactly once
